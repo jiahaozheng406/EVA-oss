@@ -295,7 +295,7 @@ def repeats(first, others):
   return out
 
 
-def main():
+def main(*, destination=OUT):
   single = read(ROOT / "main" / "results.csv") + read(
     EXTRA / "transfer" / "results.csv"
   )
@@ -503,9 +503,9 @@ def main():
   book["attempts"]["sensor"] = len(optics)
   book["order"] = load(OUT / "order" / "metrics.json")
   book["attempts"]["order"] = book["order"]["trials"]
-  save(OUT / "metrics.json", book)
+  save(destination / "metrics.json", book)
   table(
-    OUT / "summary.csv",
+    destination / "summary.csv",
     [
       dict(
         domain=k,

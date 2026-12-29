@@ -18,11 +18,55 @@ from .policy import SEEDS
 from .policy import checked as verified_actor
 from .world import TABLE
 
+# The recorded code remains immutable. Two packaging edits are pinned to
+# exact before/after bytes. Other source changes require a new evaluation.
+EDITS = {
+  "__init__.py": (
+    "7dc3674060590f9182c5015fa32a7f07c710412e8728e8908680aa49c3163a27",
+    "01f37f774a1dd451331292832566b51f60aca2c167c9f7e53433c47ae3aadcb4",
+    "viewer path fallback",
+  ),
+  "shelf.py": (
+    "8d3610b2517353cc58bf261b3988f5608e12cde3b48c4aaaf38736952f56cb21",
+    "1a0475f7947d5f7f2eba6514716b9cb16755f7a5cead1721b57870c5fbc542b7",
+    "YCB source link only",
+  ),
+}
 
-def check_files(folder, values):
+
+def check_source(path, expected, counts=None):
+  actual = fingerprint(path)
+  if actual == expected:
+    return
+  change = EDITS.get(path.name)
+  if not change or (expected, actual) != change[:2]:
+    raise ValueError(f"Unrecognized source change in {path.name}")
+  if counts is not None:
+    counts[change[2]] += 1
+  else:
+    print("Source edition", path.name, change[2])
+
+
+def check_files(folder, values, counts=None):
+  if counts is not None:
+    from .package import include
+
   for k, v in values.items():
-    if fingerprint(folder / k) != v:
-      raise ValueError(str(folder / k))
+    path = folder / k
+    if not path.resolve().is_relative_to(folder.resolve()):
+      raise ValueError("Invalid manifest path")
+    if (
+      counts is not None
+      and path.suffix == ".npz"
+      and not path.exists()
+      and not include(path)
+    ):
+      counts["raw archives outside this edition"] += 1
+      continue
+    if fingerprint(path) != v:
+      raise ValueError(str(path))
+    if counts is not None:
+      counts["verified entries"] += 1
   return len(values)
 
 
@@ -125,7 +169,7 @@ def training():
   return split_ids
 
 
-def weights(keys):
+def weights(keys, *, verify=False):
   evidence = {}
   for tag, ns in (("r1", SEEDS), ("r2", SEEDS)):
     for seed in ns:
@@ -162,11 +206,14 @@ def weights(keys):
           max_delta=res["onnx_max_abs"],
           source_import_order_only=bool(diffs),
         )
-  save(OUT / "validated_models.json", evidence)
+  if verify:
+    assert load(OUT / "validated_models.json") == evidence
+  else:
+    save(OUT / "validated_models.json", evidence)
 
 
-def check_eval(folder):
-  count = check_files(folder, load(folder / "manifest.json"))
+def check_eval(folder, counts=None):
+  count = check_files(folder, load(folder / "manifest.json"), counts)
   spec = load(folder / "protocol.json")
   checkpoints = spec.get("weights", spec.get("models", {}))
   if isinstance(checkpoints, dict):
@@ -184,7 +231,7 @@ def check_eval(folder):
   if "code" in spec or "sources" in spec:
     for key, v in spec.get("code", spec.get("sources")).items():
       py = key if key.endswith(".py") else key + ".py"
-      assert fingerprint(HERE / py) == v, py
+      check_source(HERE / py, v, counts)
   if "rank" in spec:
     rows = read(folder / "single.csv") + read(folder / "pair.csv")
   else:
@@ -252,16 +299,16 @@ def check_eval(folder):
   )
 
 
-def audit_eval():
+def audit_eval(counts=None):
   checked = {}
   for base, names in (
     (SINGLE, ("main", "repeat", "counter")),
     (DUAL, ("dual", "shelf", "robust", "transfer")),
   ):
     for name in names:
-      checked[name] = check_eval(base / name)
+      checked[name] = check_eval(base / name, counts)
       print(name, checked[name], flush=True)
-  checked["sensor"] = check_eval(SENSORS)
+  checked["sensor"] = check_eval(SENSORS, counts)
   for kind, group in (
     ("rank", "grasp/rollout"),
     ("axis", "ablation"),
@@ -275,7 +322,7 @@ def audit_eval():
     ("mono", "mono"),
     ("tracking", "tracking"),
   ):
-    checked[kind] = check_eval(OUT / group)
+    checked[kind] = check_eval(OUT / group, counts)
     print(kind, checked[kind], flush=True)
   incline = OUT / "incline"
   cases = {}
@@ -335,13 +382,59 @@ def audit_eval():
     )
   assert wins == load(order / "metrics.json")["correct_pairs"]
   checked["order"] = dict(rows=len(rows), n_seeds=len(scenes), both=wins)
-  save(OUT / "validated_studies.json", checked)
+  if counts is None:
+    save(OUT / "validated_studies.json", checked)
+  else:
+    assert load(OUT / "validated_studies.json") == checked
+
+
+def release():
+  """Recompute the public edition without overwriting any reference results."""
+  from . import CACHE, study
+  from .portable import verify_samples
+
+  if not __debug__:
+    raise RuntimeError("Run checks without Python optimization flags")
+  counts = Counter()
+  keys = {}
+  for label, folder in (("single", DATA), ("pairs", PAIRS)):
+    for split in ("fit", "valid"):
+      root = folder / split
+      manifest = load(root / "manifest.json")["digests"]
+      check_files(root, manifest, counts)
+      ids = set()
+      for k in manifest:
+        if k.startswith("samples/") and k.endswith(".npz"):
+          with np.load(root / k, allow_pickle=False) as d:
+            ids.update(d["seed"].tolist())
+      keys[label, split] = ids
+
+  samples = verify_samples()
+  assert all(
+    not a.intersection(b) for k, a in keys.items() for j, b in keys.items() if j != k
+  )
+  weights(keys, verify=True)
+  audit_eval(counts)
+  dest = CACHE / "release-check"
+  study.main(destination=dest)
+  book = load(dest / "metrics.json")
+  if book != load(OUT / "metrics.json") or read(dest / "summary.csv") != read(
+    OUT / "summary.csv"
+  ):
+    raise ValueError("Recomputed statistics differ from the published tables")
+  print(
+    "Release verified", dict(counts), samples, sum(book["attempts"].values()), "runs"
+  )
 
 
 def main():
   p = argparse.ArgumentParser()
-  p.add_argument("--scope", choices=("data", "results", "all"), default="all")
+  p.add_argument(
+    "--scope", choices=("data", "results", "all", "release"), default="all"
+  )
   a = p.parse_args()
+  if a.scope == "release":
+    return release()
   if a.scope != "results":
     keys = training()
     if a.scope == "all":

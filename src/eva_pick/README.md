@@ -29,9 +29,12 @@ $env:PYTHONPATH = "$PWD\src"
 $env:PYTHONPATH = "$PWD\src"
 .\.venv\Scripts\python.exe -B -m eva_pick.portable
 .\.venv\Scripts\python.exe -B -m eva_pick.reproduce --one small_00
+.\.venv\Scripts\python.exe -B -m eva_pick.audit --scope release
 ```
 
 第一条检查运行 16 个场景与方法组合，重算状态、动作、物理轨迹和示范样本划分。加 `--all` 可逐一运行全部回放。第二条从保存的相机观测和关节数据重新计算拼片操作指令。渲染器与数值库差异可能影响严格逐帧比较。
+
+第三条检查分发范围内的样本、权重和逐场记录，从逐场数据重算统计并与公开表格对照。它单列未随包提供的原始归档数。旧协议保留采集时的源码摘要。查看器路径兼容与 YCB 来源链接有两处已登记的版本变化，校验只接受对应的固定版本，并单列命中次数。完整归档检查使用 `--scope all`，需要所有原始日志。
 
 - [逐组指标](../../experiments/pick/summary.csv) 与 [同场统计](../../experiments/pick/metrics.json) 包含多次配对比较。多种方法共享相同的初始场景，不能把运行次数当作独立场景数。
 - [场景与回放校验](../../experiments/pick/recordings.json) 记录每条轨迹的内容摘要。[模型校验](../../experiments/pick/validated_models.json) 记录训练轮次、选模结果和 ONNX 导出误差。
