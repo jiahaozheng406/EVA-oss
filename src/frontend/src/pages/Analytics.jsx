@@ -3,7 +3,29 @@
 import React, { useState, useRef } from 'react';
 import '../assets/css/experiments.css';
 import { publicUrl } from '../publicUrl';
+import { kStaticDemo } from '../config';
 import useRobotStore from '../store/useRobotStore';
+
+const examples = [
+  ['sketch', '拼片归位', '轮廓匹配与选点'],
+  ['jolt_late', '移动目标', '接近后复测'],
+  ['slope_tee', '斜面取放', '9° 斜面姿态补偿'],
+  ['duo2', '桌面收纳', '多物体顺序抓取'],
+];
+
+const SimulationExamples = () => (
+  <section aria-label="仿真样例" className="experiment-examples">
+    {examples.map(([key, title, detail]) => (
+      <a key={key} href={publicUrl('experiments/pick/index.html#' + key)}>
+        <img src={publicUrl('experiments/media/views/' + key + '.jpg')} width="480" height="300" alt="" />
+        <span>
+          <strong>{title} <i className="bx bx-right-top-arrow-circle" aria-hidden="true"></i></strong>
+          <small>{detail}</small>
+        </span>
+      </a>
+    ))}
+  </section>
+);
 
 const Analytics = () => {
   // Get global state from the Zustand store
@@ -68,45 +90,47 @@ const Analytics = () => {
         <span className="experiment-mark"><i className="bx bx-cube-alt" aria-hidden="true"></i></span>
         <span className="experiment-label">
           <strong>EVA 六轴实验室</strong>
-          <span>视觉取放 · 六轴联动 · 浏览器模型推理</span>
+          <span>MuJoCo 仿真 · 视觉取放 · 浏览器模型推理</span>
         </span>
         <span className="experiment-open">进入实验 <i className="bx bx-right-arrow-alt" aria-hidden="true"></i></span>
       </a>
 
-      <ul className="insights">
-        {/* UI updates reactively based on `isOnline` state from Zustand */}
-        <li className={isOnline ? 'online' : 'offline'}>
-          <i className="bx bx-show-alt"></i>
-          <span className="info">
-            <h3 className="system-status-indicator">
-              {isOnline ? 'Online' : 'Offline'}
-            </h3>
-            <p>System Status</p>
-          </span>
-        </li>
-        {/* Other static insights */}
-        <li>
-          <i className="bx bx-code-block"></i>
-          <span className="info">
-            <h3>v0.1.0</h3>
-            <p>Version</p>
-          </span>
-        </li>
-        <li>
-          <i className="bx bx-time"></i>
-          <span className="info">
-            <h3>--:--:--</h3>
-            <p>Uptime</p>
-          </span>
-        </li>
-        <li>
-          <i className="bx bx-wifi"></i>
-          <span className="info">
-            <h3>WebSocket</h3>
-            <p>Connection</p>
-          </span>
-        </li>
-      </ul>
+      {kStaticDemo ? <SimulationExamples /> : (
+        <ul className="insights">
+          {/* UI updates reactively based on `isOnline` state from Zustand */}
+          <li className={isOnline ? 'online' : 'offline'}>
+            <i className="bx bx-show-alt"></i>
+            <span className="info">
+              <h3 className="system-status-indicator">
+                {isOnline ? 'Online' : 'Offline'}
+              </h3>
+              <p>System Status</p>
+            </span>
+          </li>
+          {/* Other static insights */}
+          <li>
+            <i className="bx bx-code-block"></i>
+            <span className="info">
+              <h3>v0.1.0</h3>
+              <p>Version</p>
+            </span>
+          </li>
+          <li>
+            <i className="bx bx-time"></i>
+            <span className="info">
+              <h3>--:--:--</h3>
+              <p>Uptime</p>
+            </span>
+          </li>
+          <li>
+            <i className="bx bx-wifi"></i>
+            <span className="info">
+              <h3>WebSocket</h3>
+              <p>Connection</p>
+            </span>
+          </li>
+        </ul>
+      )}
 
       <div className="bottom-data">
         <div className="orders">
