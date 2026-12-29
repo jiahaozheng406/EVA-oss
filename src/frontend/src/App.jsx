@@ -1,7 +1,7 @@
 import React, { lazy, Suspense, useEffect } from 'react';
 
 import { io } from 'socket.io-client';
-import { kBackendUrl } from './config';
+import { kBackendUrl, kStaticDemo } from './config';
 import useRobotStore from './store/useRobotStore';
 
 import MainLayout from './components/layout/MainLayout';
@@ -26,7 +26,7 @@ function App() {
 
   useEffect(() => {
     // The static demonstration has no device backend.
-    if (window.location.hostname.endsWith('.github.io') && !kBackendUrl) return;
+    if (kStaticDemo) return;
     const newSocket = io(kBackendUrl || undefined, {
       transports: ['websocket', 'polling'],
     });
