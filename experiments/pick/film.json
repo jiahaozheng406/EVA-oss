@@ -1,0 +1,166 @@
+{
+  "fps": 25,
+  "speed": 1.25,
+  "frames": 1633,
+  "length": 65.32,
+  "cases": [
+    {
+      "case": "learn",
+      "method": "grasp_act",
+      "frame": 0,
+      "end": 8.061999999999362,
+      "frames": 195
+    },
+    {
+      "case": "before",
+      "method": "active",
+      "frame": 195,
+      "end": 9.994000000000007,
+      "frames": 234
+    },
+    {
+      "case": "after",
+      "method": "mix",
+      "frame": 429,
+      "end": 16.158000000001923,
+      "frames": 357
+    },
+    {
+      "case": "food",
+      "method": "mix",
+      "frame": 786,
+      "end": 16.03600000000199,
+      "frames": 355
+    },
+    {
+      "case": "pickRed",
+      "method": "active",
+      "frame": 1141,
+      "end": 9.34599999999979,
+      "frames": 221
+    },
+    {
+      "case": "pickBlue",
+      "method": "active",
+      "frame": 1362,
+      "end": 8.427999999999484,
+      "frames": 203
+    },
+    {
+      "case": "thin",
+      "method": "active",
+      "frame": 1565,
+      "end": 0.1560000000000001,
+      "frames": 68
+    }
+  ],
+  "sources": {
+    "learn_grasp_act": {
+      "request": {
+        "kind": "tee",
+        "seed": 1710002,
+        "scale": 0.9,
+        "method": "grasp_act"
+      },
+      "feed": "5156c9f80094f895a58347fa175422372e18d597d3e35202ab94f743f4badfb3",
+      "state": "ok",
+      "n": 8,
+      "errors": [
+        0.16728710826216892,
+        0.02800708442140376
+      ]
+    },
+    "before_active": {
+      "request": {
+        "seed": 3941100,
+        "pair": 2,
+        "scale": 0.92,
+        "method": "active"
+      },
+      "feed": "461e94c0be84d3e6c4daec3f101c97cc27d257906f9243924093bb4035ef5ed4",
+      "state": "edge",
+      "n": 10,
+      "errors": [
+        null,
+        null
+      ]
+    },
+    "after_mix": {
+      "request": {
+        "seed": 3941100,
+        "pair": 2,
+        "scale": 0.92,
+        "method": "mix"
+      },
+      "feed": "461e94c0be84d3e6c4daec3f101c97cc27d257906f9243924093bb4035ef5ed4",
+      "state": "ok",
+      "n": 16,
+      "errors": [
+        0.3747650387649574,
+        0.06413559450327
+      ]
+    },
+    "food_mix": {
+      "request": {
+        "seed": 8890500,
+        "pair": 8,
+        "scale": 1.0,
+        "method": "mix"
+      },
+      "feed": "31a3b974fcbb96dcef7edd25979d4556b2b96543e2ceb707d6c870c4d6458723",
+      "state": "ok",
+      "n": 16,
+      "errors": [
+        0.30611441835107644,
+        0.022466211408968206
+      ]
+    },
+    "pickRed_active": {
+      "request": {
+        "kind": "parcel",
+        "scale": 1.0,
+        "seed": 2510400,
+        "code": 0,
+        "method": "active"
+      },
+      "feed": "303a788caa02d7efa64bf3c3b2c02f03390f773a1da77ca5423dfff424ce857f",
+      "state": "ok",
+      "n": 8,
+      "errors": [
+        0.13834172433433622,
+        0.07633026754103867
+      ]
+    },
+    "pickBlue_active": {
+      "request": {
+        "kind": "parcel",
+        "scale": 1.0,
+        "seed": 2510400,
+        "code": 2,
+        "method": "active"
+      },
+      "feed": "303a788caa02d7efa64bf3c3b2c02f03390f773a1da77ca5423dfff424ce857f",
+      "state": "ok",
+      "n": 8,
+      "errors": [
+        0.12470882632254973,
+        0.03587692957862032
+      ]
+    },
+    "thin_active": {
+      "request": {
+        "seed": 3951137,
+        "kind": "narrow",
+        "scale": 1.0,
+        "method": "active"
+      },
+      "feed": "02e33a52a080cd17d434fcbe068fcb745e57a883de450539989b64db0b529bfc",
+      "state": "no_seal",
+      "n": 0,
+      "errors": [
+        null,
+        null
+      ]
+    }
+  }
+}

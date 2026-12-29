@@ -1,0 +1,73 @@
+{
+  "study": "robust",
+  "models": [
+    [
+      "mix",
+      47
+    ],
+    [
+      "mix",
+      73
+    ]
+  ],
+  "scenes": 96,
+  "rollouts": 192,
+  "code": {
+    "challenge": "49832f6a949a47ec6703e70cd69d8ec3bf2dd41993fd4b18eb62f2442fc8d667",
+    "deploy": "2809824355ca22f4f83423641bf1ab27c7570b634e7242c0b38fe54e8e8f389b",
+    "shelf": "8d3610b2517353cc58bf261b3988f5608e12cde3b48c4aaaf38736952f56cb21",
+    "pair": "b4233c5c5f6532fd4c46ca4c5fd9b36273f74b190416e946c676e8fe8011d69f",
+    "pair_scene": "750a1eb36e5d77b1793b76457944d3ea67a7eaca99aed75aede0c7467c4130a4",
+    "bare": "abc3c7fcc4f082eb6d93319c2750689e5aae49e23f695ca3e8db862efc04b2d6",
+    "layout": "a7c8dbdf567332b8f0e0a9085fe3bc25ec1c4c785d653a5dcb6361ec88956aa1",
+    "pair_data": "3cce86fedb1098b3a0cf5ff6fa5c31110040a9acfb81f08c74fde33618cfeab1",
+    "world": "2bf6a1acc61c015f3809cf4a10539d806a48f60beddb44e41897b98e25e9b4b6",
+    "episode": "1100781cee7fffd087670afd108776b8ddf417b7b477e331eb535de727e14359",
+    "vision": "9ffc1bd8f07f9f5b05c1d955df237e1a3de07a6ae4cedd5a64a6ff2d5b0a06f5",
+    "control": "8fd3210120521a3c3c7fefc745f3b16201b4c19f788c8f3d80b531931242a5f7",
+    "policy": "a5347c797327178cf95d54f09feb2a268df8b1fa75d08ce40c1deb4419eca17e",
+    "features": "59070f1eba88b4eedadadae89730f88f8dc9018246624c037a9df751248e902b",
+    "registration": "f8609c574c110478c1698f81ac7fcc3d83801af6902aa4d0fb3dd6a459f62ef8",
+    "plant": "6e9e5907199db768222d9b37181c4491693dfecbfc049d1a9aa4fa6d82a910b5"
+  },
+  "weights": {
+    "models/r2/act_fk_47/actor.onnx": "3949d69d2fe798e55d47fafb3d54c62e6dde17ae7dec3f340845dcb6a36ed9ee",
+    "models/r2/act_fk_73/actor.onnx": "56af115f3a893a805a7187995e7c2adc71e48a06cc69b279a72599eed257effc"
+  },
+  "success": "Two actual transfers in a continuous simulation, requested color order, bottom color confirmation, both items on receiving tray at end. Same stability thresholds as single. Axial angle modulo 180 deg within 5 deg, circular tin unscored. First delivered item's second displacement <=1 mm. Single transfer uses original criteria.",
+  "pairs": [
+    [
+      "book",
+      "tin"
+    ],
+    [
+      "case",
+      "parcel"
+    ],
+    [
+      "frame",
+      "twin"
+    ],
+    [
+      "tin",
+      "frame"
+    ],
+    [
+      "book",
+      "case"
+    ],
+    [
+      "twin",
+      "parcel"
+    ],
+    [
+      "case",
+      "twin"
+    ],
+    [
+      "book",
+      "frame"
+    ]
+  ],
+  "hypothesis": "Does adding joint training on unmarked dual-item demonstrations improve transfer to dual tasks and preserve single-task performance?"
+}

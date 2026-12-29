@@ -1,0 +1,45 @@
+{
+  "study": "counter",
+  "initialization": "31 fixed before test; 47,73 on same stratified scene subset only",
+  "scenes": 180,
+  "runs": 180,
+  "methods": {
+    "counter": [
+      [
+        "active",
+        31
+      ]
+    ]
+  },
+  "models": {
+    "models/r1/act_fk_31/actor.onnx": "748cc85c870b3fc0dc1e2697b774e500b74f865a2ea30a2dc2e005d56ba34138"
+  },
+  "code": {
+    "__init__.py": "7dc3674060590f9182c5015fa32a7f07c710412e8728e8908680aa49c3163a27",
+    "objects.py": "375a8778cb82b9a65bb463f245d20f1f4b567a60f8723eb4db6b6aac0e7f67ce",
+    "world.py": "2bf6a1acc61c015f3809cf4a10539d806a48f60beddb44e41897b98e25e9b4b6",
+    "plant.py": "6e9e5907199db768222d9b37181c4491693dfecbfc049d1a9aa4fa6d82a910b5",
+    "vision.py": "9ffc1bd8f07f9f5b05c1d955df237e1a3de07a6ae4cedd5a64a6ff2d5b0a06f5",
+    "control.py": "8fd3210120521a3c3c7fefc745f3b16201b4c19f788c8f3d80b531931242a5f7",
+    "episode.py": "1100781cee7fffd087670afd108776b8ddf417b7b477e331eb535de727e14359",
+    "registration.py": "f8609c574c110478c1698f81ac7fcc3d83801af6902aa4d0fb3dd6a459f62ef8",
+    "feedback.py": "44133134350ec7b8213b62a84f9c050cba8c960069e3547f17f2310b7ebece09",
+    "policy.py": "a5347c797327178cf95d54f09feb2a268df8b1fa75d08ce40c1deb4419eca17e",
+    "features.py": "59070f1eba88b4eedadadae89730f88f8dc9018246624c037a9df751248e902b",
+    "dataset.py": "af4d76b58e8992719c0091f56da8e48ac3ea9bba5589286ef04a6963ed4c29a0",
+    "bench.py": "cbecdad87c2ddf48eec60b563acf097b6cf888445e53b3770f49a59c20001bb2"
+  },
+  "libraries": {
+    "mujoco": "3.3.7",
+    "numpy": "2.2.6",
+    "onnxruntime": "1.22.0",
+    "scipy": "1.15.2"
+  },
+  "opencv": "4.11.0",
+  "criteria": "Three seals, lift, correct underside label, no collision / break / saturation / joint or solver fault, settled on tray, height within 2 mm, tilt <3 deg, translational speed <10 mm/s, center <=6 mm, heading <=5 deg. Negative class is reported as pre-contact rejection separately.",
+  "archived": "Identical first top RGB-D for all methods. Extra images for watch/relocalization. d: 50Hz t,six q,object xyz+wxyz,3 seals+3 N, q in radians, positions m. policy [actions] radians+valve. No access to terminal images at decision time.",
+  "training": {
+    "fit": "010fbb5d48b0bcdae91ae400a492a9ebed916bedfd1570ddc983d040dd48694c",
+    "valid": "351b27cbfc560805d4df96bc8d3c3231859ef68a19243037a007719dc23d9b95"
+  }
+}

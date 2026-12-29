@@ -1,0 +1,7 @@
+{
+  "selection": "All rejected fit attempts plus one original development case per positive family. No substitution in the fit set.",
+  "change": "Finite mat, identical top and aperture, only the bottom collision representation changed. Plain means flat boxes including the inscribed base of each cylinder. Points means finite inscribed sole contacts, four per box and six per disk, radius 2.5 mm, lower relief 2 mm. All final evaluation arms use points.",
+  "exclusion": "Selected regression, not independent randomized scenes. All trajectories remain simulation only.",
+  "probes": 18,
+  "old_failures": 6
+}

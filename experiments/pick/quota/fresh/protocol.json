@@ -1,0 +1,21 @@
+{
+  "cases": 48,
+  "arms": [
+    "scale",
+    "box",
+    "carried"
+  ],
+  "actor": "a1b99f75ce06952b2cd163da10c43448c273e3b86b8ac1fff6eafcedee0a6692",
+  "code": {
+    "quota": "cbab6b9a7625939b4d7fb3ec979d960dc379e996225a522f6ca7bde78b8ad3d4",
+    "stress_quota": "d363ab1c5065d76edc98f0e0f668560cafb8e7458fc19b2a7a6ce673d4c0a905",
+    "monochrome": "5be0654c1692944d359e0696444d0ca30ae18ce05edda44a32a7dbc448b569b6",
+    "control": "8fd3210120521a3c3c7fefc745f3b16201b4c19f788c8f3d80b531931242a5f7",
+    "sketch": "5332fc400ea9c329de889e54ae76752cb8d8a231a8c1fb7f4ecfd3101b6b42a5",
+    "deploy": "2809824355ca22f4f83423641bf1ab27c7570b634e7242c0b38fe54e8e8f389b",
+    "tracking": "bcacdbd9047f7dbbb031893b5a2f329154487fdf33e23ebbbc79c7495978bda1",
+    "mono_bench": "8f2a308be8d747c21a7663ccfa1132f20ba7d639989776b9d24b8ec814a86d4c",
+    "sketch_bench": "718ffa985a9e3a6a365ee6279fc2319a022d6713a484ba2b8746b0d18196ceb9"
+  },
+  "scope": "New same-color cases. Reorientation 85 to 108 degrees, including strong lighting. No camera outages. Count both objects as one trial. Kept separate from original paired study."
+}

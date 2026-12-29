@@ -1,0 +1,65 @@
+{
+  "scenes": 120,
+  "runs": 1200,
+  "actors": [
+    "act_fk",
+    "wrist",
+    "geometry",
+    "omit1",
+    "omit2",
+    "omit3",
+    "omit4",
+    "omit5",
+    "omit6",
+    "only6"
+  ],
+  "means": "bd7c548969725a7ca895bf4965d2fa60f1914fb08dfd198390cc50608caf9518",
+  "data": "010fbb5d48b0bcdae91ae400a492a9ebed916bedfd1570ddc983d040dd48694c",
+  "counts": [
+    1240,
+    1274
+  ],
+  "weights": {
+    "models/r1/act_fk_31/actor.onnx": "748cc85c870b3fc0dc1e2697b774e500b74f865a2ea30a2dc2e005d56ba34138"
+  },
+  "code": {
+    "axis_trials": "183d90648365663d9f785a9d6bb8bcdda8769f3915082cbdb3281d32265ca4f6",
+    "objects": "375a8778cb82b9a65bb463f245d20f1f4b567a60f8723eb4db6b6aac0e7f67ce",
+    "plant": "6e9e5907199db768222d9b37181c4491693dfecbfc049d1a9aa4fa6d82a910b5",
+    "world": "2bf6a1acc61c015f3809cf4a10539d806a48f60beddb44e41897b98e25e9b4b6",
+    "episode": "1100781cee7fffd087670afd108776b8ddf417b7b477e331eb535de727e14359",
+    "control": "8fd3210120521a3c3c7fefc745f3b16201b4c19f788c8f3d80b531931242a5f7",
+    "policy": "a5347c797327178cf95d54f09feb2a268df8b1fa75d08ce40c1deb4419eca17e",
+    "deploy": "2809824355ca22f4f83423641bf1ab27c7570b634e7242c0b38fe54e8e8f389b",
+    "features": "59070f1eba88b4eedadadae89730f88f8dc9018246624c037a9df751248e902b",
+    "vision": "9ffc1bd8f07f9f5b05c1d955df237e1a3de07a6ae4cedd5a64a6ff2d5b0a06f5"
+  },
+  "replace": {
+    "omit1": [
+      0
+    ],
+    "omit2": [
+      1
+    ],
+    "omit3": [
+      2
+    ],
+    "omit4": [
+      3
+    ],
+    "omit5": [
+      4
+    ],
+    "omit6": [
+      5
+    ],
+    "only6": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "note": "Indices start at zero. Phase mean depends only on phase and requested inspection pitch. This is a deliberate out-of-distribution intervention, not the original inspection controller."
+}

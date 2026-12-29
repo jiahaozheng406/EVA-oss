@@ -1,0 +1,77 @@
+{
+  "single_fit": {
+    "scenes": 2520,
+    "completed": 2514,
+    "trajectories": 2514,
+    "pre_release_frames_checked": true,
+    "files": 135,
+    "states": {
+      "ok": 2514,
+      "collision": 4,
+      "unsealed": 2
+    },
+    "penetration_tag": "max nominal bottom projection below table at 50 Hz",
+    "penetration_mm": [
+      0.276165973947603,
+      0.48375305974888366,
+      0.6306143630743453,
+      0.7890305605414767
+    ],
+    "smallest_axis_range_deg": 5.3200201988220215
+  },
+  "single_valid": {
+    "scenes": 315,
+    "completed": 315,
+    "trajectories": 315,
+    "pre_release_frames_checked": true,
+    "files": 135,
+    "states": {
+      "ok": 315
+    },
+    "penetration_tag": "max nominal bottom projection below table at 50 Hz",
+    "penetration_mm": [
+      0.2742427770446999,
+      0.5254278898730214,
+      0.6634088664929937,
+      0.7921502976196408
+    ],
+    "smallest_axis_range_deg": 5.392065048217773
+  },
+  "pairs_fit": {
+    "scenes": 288,
+    "completed": 287,
+    "trajectories": 574,
+    "pre_release_frames_checked": false,
+    "files": 36,
+    "states": {
+      "ok": 287,
+      "no_seal": 1
+    },
+    "penetration_tag": "peak contact penetration at physics rate",
+    "penetration_mm": [
+      0.36530460786033314,
+      0.6736652726951077,
+      0.7283051036506393,
+      0.729108573403176
+    ],
+    "smallest_axis_range_deg": null
+  },
+  "pairs_valid": {
+    "scenes": 48,
+    "completed": 48,
+    "trajectories": 96,
+    "pre_release_frames_checked": false,
+    "files": 36,
+    "states": {
+      "ok": 48
+    },
+    "penetration_tag": "peak contact penetration at physics rate",
+    "penetration_mm": [
+      0.3785514503928367,
+      0.708657951438454,
+      0.720617069415136,
+      0.7242182636711647
+    ],
+    "smallest_axis_range_deg": null
+  }
+}

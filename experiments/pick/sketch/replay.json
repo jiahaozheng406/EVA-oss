@@ -1,0 +1,918 @@
+{
+  "summary": {
+    "episodes": 1344,
+    "full_joint_runs": 262,
+    "learned": 14499,
+    "decisions": 16347,
+    "inferred_runs": 1152,
+    "stops_reproduced": 178,
+    "stopped_after_match": 14,
+    "unarchived_motion": 0,
+    "max_raw": 7.947219737847178e-08,
+    "max_sent": 7.947219737847178e-08,
+    "axes": [
+      262,
+      262,
+      262,
+      262,
+      262,
+      262
+    ]
+  },
+  "shards": {
+    "ambiguous_00": {
+      "rows": 12,
+      "stops_reproduced": 12,
+      "episodes": 12,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "ambiguous_03": {
+      "rows": 12,
+      "stops_reproduced": 12,
+      "episodes": 12,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "ambiguous_06": {
+      "rows": 12,
+      "stops_reproduced": 12,
+      "episodes": 12,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "ambiguous_09": {
+      "rows": 12,
+      "stops_reproduced": 12,
+      "episodes": 12,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "medium_00": {
+      "rows": 36,
+      "full_joint_runs": 12,
+      "decisions": 554,
+      "inferred_runs": 35,
+      "learned": 506,
+      "episodes": 36,
+      "stops_reproduced": 1,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    "medium_03": {
+      "rows": 36,
+      "full_joint_runs": 12,
+      "decisions": 494,
+      "inferred_runs": 33,
+      "learned": 446,
+      "episodes": 36,
+      "stops_reproduced": 3,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    "medium_06": {
+      "rows": 30,
+      "full_joint_runs": 3,
+      "decisions": 264,
+      "inferred_runs": 20,
+      "learned": 232,
+      "episodes": 30,
+      "stops_reproduced": 10,
+      "max_raw": 7.947219737847178e-08,
+      "max_sent": 7.947219737847178e-08,
+      "axes": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "medium_09": {
+      "rows": 30,
+      "full_joint_runs": 5,
+      "decisions": 374,
+      "inferred_runs": 29,
+      "learned": 326,
+      "episodes": 30,
+      "stops_reproduced": 1,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "medium_12": {
+      "rows": 30,
+      "full_joint_runs": 6,
+      "decisions": 400,
+      "inferred_runs": 28,
+      "learned": 352,
+      "episodes": 30,
+      "stops_reproduced": 2,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "medium_15": {
+      "rows": 30,
+      "full_joint_runs": 6,
+      "decisions": 362,
+      "inferred_runs": 27,
+      "learned": 314,
+      "episodes": 30,
+      "stops_reproduced": 3,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "medium_18": {
+      "rows": 30,
+      "full_joint_runs": 6,
+      "decisions": 392,
+      "inferred_runs": 28,
+      "learned": 344,
+      "episodes": 30,
+      "stops_reproduced": 2,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "medium_21": {
+      "rows": 30,
+      "full_joint_runs": 6,
+      "decisions": 414,
+      "inferred_runs": 27,
+      "learned": 366,
+      "episodes": 30,
+      "stops_reproduced": 3,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "medium_24": {
+      "rows": 30,
+      "full_joint_runs": 4,
+      "decisions": 350,
+      "inferred_runs": 29,
+      "learned": 310,
+      "episodes": 30,
+      "stops_reproduced": 1,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "medium_27": {
+      "rows": 30,
+      "full_joint_runs": 6,
+      "decisions": 410,
+      "inferred_runs": 27,
+      "learned": 362,
+      "episodes": 30,
+      "stops_reproduced": 3,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "quarter_00": {
+      "rows": 36,
+      "full_joint_runs": 12,
+      "decisions": 480,
+      "inferred_runs": 33,
+      "learned": 432,
+      "episodes": 36,
+      "stops_reproduced": 3,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    "quarter_03": {
+      "rows": 36,
+      "full_joint_runs": 11,
+      "decisions": 462,
+      "inferred_runs": 33,
+      "learned": 414,
+      "episodes": 36,
+      "stops_reproduced": 3,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ]
+    },
+    "quarter_06": {
+      "rows": 30,
+      "full_joint_runs": 6,
+      "decisions": 408,
+      "inferred_runs": 27,
+      "learned": 360,
+      "episodes": 30,
+      "stops_reproduced": 3,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "quarter_09": {
+      "rows": 30,
+      "full_joint_runs": 6,
+      "decisions": 360,
+      "inferred_runs": 27,
+      "learned": 312,
+      "episodes": 30,
+      "stops_reproduced": 3,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "quarter_12": {
+      "rows": 30,
+      "full_joint_runs": 4,
+      "decisions": 368,
+      "inferred_runs": 28,
+      "learned": 320,
+      "episodes": 30,
+      "stops_reproduced": 2,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "quarter_15": {
+      "rows": 30,
+      "full_joint_runs": 6,
+      "decisions": 402,
+      "inferred_runs": 27,
+      "learned": 354,
+      "episodes": 30,
+      "stops_reproduced": 3,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "quarter_18": {
+      "rows": 30,
+      "full_joint_runs": 4,
+      "decisions": 334,
+      "inferred_runs": 27,
+      "learned": 286,
+      "episodes": 30,
+      "stops_reproduced": 3,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "quarter_21": {
+      "rows": 30,
+      "full_joint_runs": 6,
+      "decisions": 399,
+      "inferred_runs": 27,
+      "learned": 351,
+      "episodes": 30,
+      "stops_reproduced": 3,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "quarter_24": {
+      "rows": 30,
+      "full_joint_runs": 5,
+      "decisions": 377,
+      "inferred_runs": 27,
+      "learned": 329,
+      "episodes": 30,
+      "stops_reproduced": 3,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "quarter_27": {
+      "rows": 30,
+      "full_joint_runs": 6,
+      "decisions": 386,
+      "inferred_runs": 27,
+      "learned": 338,
+      "episodes": 30,
+      "stops_reproduced": 3,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "ribbon_00": {
+      "rows": 12,
+      "stops_reproduced": 6,
+      "episodes": 12,
+      "decisions": 38,
+      "inferred_runs": 5,
+      "learned": 38,
+      "stopped_after_match": 1,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "ribbon_03": {
+      "rows": 12,
+      "stops_reproduced": 7,
+      "episodes": 12,
+      "decisions": 14,
+      "inferred_runs": 3,
+      "learned": 14,
+      "stopped_after_match": 2,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "ribbon_06": {
+      "rows": 12,
+      "stops_reproduced": 6,
+      "episodes": 12,
+      "decisions": 38,
+      "inferred_runs": 5,
+      "learned": 38,
+      "stopped_after_match": 1,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "ribbon_09": {
+      "rows": 12,
+      "stops_reproduced": 7,
+      "episodes": 12,
+      "decisions": 22,
+      "inferred_runs": 4,
+      "learned": 22,
+      "stopped_after_match": 1,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "small_00": {
+      "rows": 36,
+      "full_joint_runs": 12,
+      "decisions": 532,
+      "inferred_runs": 35,
+      "learned": 484,
+      "episodes": 36,
+      "stops_reproduced": 1,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    "small_03": {
+      "rows": 36,
+      "full_joint_runs": 12,
+      "decisions": 514,
+      "inferred_runs": 35,
+      "learned": 466,
+      "episodes": 36,
+      "stops_reproduced": 1,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    "small_06": {
+      "rows": 30,
+      "full_joint_runs": 4,
+      "decisions": 460,
+      "inferred_runs": 30,
+      "learned": 412,
+      "episodes": 30,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "small_09": {
+      "rows": 30,
+      "full_joint_runs": 6,
+      "decisions": 438,
+      "inferred_runs": 29,
+      "learned": 390,
+      "episodes": 30,
+      "stops_reproduced": 1,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "small_12": {
+      "rows": 30,
+      "full_joint_runs": 6,
+      "decisions": 434,
+      "inferred_runs": 28,
+      "learned": 386,
+      "episodes": 30,
+      "stops_reproduced": 2,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "small_15": {
+      "rows": 30,
+      "full_joint_runs": 6,
+      "decisions": 430,
+      "inferred_runs": 29,
+      "learned": 382,
+      "episodes": 30,
+      "stops_reproduced": 1,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "small_18": {
+      "rows": 30,
+      "full_joint_runs": 6,
+      "decisions": 422,
+      "inferred_runs": 29,
+      "learned": 374,
+      "episodes": 30,
+      "stops_reproduced": 1,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "small_21": {
+      "rows": 30,
+      "full_joint_runs": 6,
+      "decisions": 474,
+      "inferred_runs": 30,
+      "learned": 426,
+      "episodes": 30,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "small_24": {
+      "rows": 30,
+      "full_joint_runs": 4,
+      "decisions": 420,
+      "inferred_runs": 30,
+      "learned": 376,
+      "episodes": 30,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "small_27": {
+      "rows": 30,
+      "full_joint_runs": 6,
+      "decisions": 432,
+      "inferred_runs": 30,
+      "learned": 384,
+      "episodes": 30,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "wide_00": {
+      "rows": 36,
+      "full_joint_runs": 8,
+      "decisions": 365,
+      "inferred_runs": 33,
+      "learned": 329,
+      "episodes": 36,
+      "stops_reproduced": 3,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "wide_03": {
+      "rows": 36,
+      "full_joint_runs": 12,
+      "decisions": 498,
+      "inferred_runs": 33,
+      "learned": 450,
+      "episodes": 36,
+      "stops_reproduced": 3,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    "wide_06": {
+      "rows": 30,
+      "full_joint_runs": 6,
+      "decisions": 406,
+      "inferred_runs": 27,
+      "learned": 358,
+      "episodes": 30,
+      "stops_reproduced": 3,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "wide_09": {
+      "rows": 30,
+      "full_joint_runs": 5,
+      "decisions": 382,
+      "inferred_runs": 27,
+      "learned": 334,
+      "episodes": 30,
+      "stops_reproduced": 3,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "wide_12": {
+      "rows": 30,
+      "full_joint_runs": 6,
+      "decisions": 386,
+      "inferred_runs": 27,
+      "learned": 338,
+      "episodes": 30,
+      "stops_reproduced": 3,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "wide_15": {
+      "rows": 30,
+      "full_joint_runs": 4,
+      "decisions": 274,
+      "inferred_runs": 18,
+      "learned": 242,
+      "episodes": 30,
+      "stops_reproduced": 12,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "wide_18": {
+      "rows": 30,
+      "full_joint_runs": 6,
+      "decisions": 378,
+      "inferred_runs": 27,
+      "learned": 330,
+      "episodes": 30,
+      "stops_reproduced": 3,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "wide_21": {
+      "rows": 30,
+      "full_joint_runs": 5,
+      "decisions": 351,
+      "inferred_runs": 27,
+      "learned": 303,
+      "episodes": 30,
+      "stops_reproduced": 3,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "wide_24": {
+      "rows": 30,
+      "full_joint_runs": 6,
+      "decisions": 384,
+      "inferred_runs": 27,
+      "learned": 336,
+      "episodes": 30,
+      "stops_reproduced": 3,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "wide_27": {
+      "rows": 30,
+      "full_joint_runs": 4,
+      "decisions": 265,
+      "inferred_runs": 18,
+      "learned": 233,
+      "episodes": 30,
+      "stops_reproduced": 3,
+      "stopped_after_match": 9,
+      "max_raw": 0.0,
+      "max_sent": 0.0,
+      "axes": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    }
+  },
+  "manifest": "6a985e57fc0de1e6f96fe777ef33942d94ea21caef4d812690fe27621ff68e35"
+}

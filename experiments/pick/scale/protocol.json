@@ -1,0 +1,86 @@
+{
+  "scenes": 300,
+  "runs": 900,
+  "methods": [
+    "center_act",
+    "act_fk",
+    "grasp_act"
+  ],
+  "scales": [
+    0.84,
+    0.92,
+    1.0,
+    1.08,
+    1.16
+  ],
+  "pose_sets": [
+    [
+      [
+        -221.0,
+        -170.0,
+        0.0
+      ],
+      [
+        -224.0,
+        170.0,
+        -16.0
+      ]
+    ],
+    [
+      [
+        -223.0,
+        -167.0,
+        -15.0
+      ],
+      [
+        -213.0,
+        169.0,
+        18.0
+      ]
+    ],
+    [
+      [
+        -215.0,
+        -172.0,
+        17.0
+      ],
+      [
+        -221.0,
+        171.0,
+        -22.0
+      ]
+    ],
+    [
+      [
+        -227.0,
+        -169.0,
+        25.0
+      ],
+      [
+        -220.0,
+        170.0,
+        -17.0
+      ]
+    ]
+  ],
+  "design": "Pose, pressure, mass, paint, camera noise, read angle and requested destination held fixed within each fixture. Shape changes also change footprint and height. Three selector branches share the same six-joint actor. Diagnostic group, not new iid camera seeds.",
+  "weights": {
+    "models/r1/act_fk_31/actor.onnx": "748cc85c870b3fc0dc1e2697b774e500b74f865a2ea30a2dc2e005d56ba34138",
+    "grasp/rank.onnx": "6695bb9fdb6600f98178bb32d667d3188bf3cf818a4a0c72299a890ac005ff40"
+  },
+  "code": {
+    "atlas": "a8475ccbd95c118839002f77bb7857fa4b1a3a3b276b39fc55eda03b2d4c0ccf",
+    "grip": "69205619647fbef46694fbd6931e93120318cf67af84aa49b33f430045155f07",
+    "learned_grip": "0ba8804db293d3ff00d860c14e27418902de1904450d381170498db1191ced01",
+    "objects": "375a8778cb82b9a65bb463f245d20f1f4b567a60f8723eb4db6b6aac0e7f67ce",
+    "episode": "1100781cee7fffd087670afd108776b8ddf417b7b477e331eb535de727e14359",
+    "layout": "a7c8dbdf567332b8f0e0a9085fe3bc25ec1c4c785d653a5dcb6361ec88956aa1",
+    "vision": "9ffc1bd8f07f9f5b05c1d955df237e1a3de07a6ae4cedd5a64a6ff2d5b0a06f5",
+    "control": "8fd3210120521a3c3c7fefc745f3b16201b4c19f788c8f3d80b531931242a5f7",
+    "world": "2bf6a1acc61c015f3809cf4a10539d806a48f60beddb44e41897b98e25e9b4b6",
+    "plant": "6e9e5907199db768222d9b37181c4491693dfecbfc049d1a9aa4fa6d82a910b5",
+    "deploy": "2809824355ca22f4f83423641bf1ab27c7570b634e7242c0b38fe54e8e8f389b",
+    "features": "59070f1eba88b4eedadadae89730f88f8dc9018246624c037a9df751248e902b",
+    "policy": "a5347c797327178cf95d54f09feb2a268df8b1fa75d08ce40c1deb4419eca17e"
+  }
+}

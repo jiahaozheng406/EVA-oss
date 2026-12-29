@@ -1,0 +1,144 @@
+{
+  "main": {
+    "files": 825,
+    "rows": 13734,
+    "n_seeds": 1098,
+    "successes": 10744,
+    "highest_contact_penetration_mm": 0.7687557257357639
+  },
+  "repeat": {
+    "files": 243,
+    "rows": 960,
+    "n_seeds": 120,
+    "successes": 685,
+    "highest_contact_penetration_mm": 0.6959350443642202
+  },
+  "counter": {
+    "files": 43,
+    "rows": 180,
+    "n_seeds": 60,
+    "successes": 180,
+    "highest_contact_penetration_mm": 0.7391108170196523
+  },
+  "dual": {
+    "files": 195,
+    "rows": 3456,
+    "n_seeds": 384,
+    "successes": 2054,
+    "highest_contact_penetration_mm": 0.8538248771327215
+  },
+  "shelf": {
+    "files": 27,
+    "rows": 864,
+    "n_seeds": 144,
+    "successes": 724,
+    "highest_contact_penetration_mm": 0.8305449773699284
+  },
+  "robust": {
+    "files": 195,
+    "rows": 192,
+    "n_seeds": 96,
+    "successes": 182,
+    "highest_contact_penetration_mm": 0.7238584828678069
+  },
+  "transfer": {
+    "files": 195,
+    "rows": 1314,
+    "n_seeds": 438,
+    "successes": 1304,
+    "highest_contact_penetration_mm": 0.7612143100333055
+  },
+  "sensor": {
+    "files": 363,
+    "rows": 2400,
+    "n_seeds": 240,
+    "successes": 2072,
+    "highest_contact_penetration_mm": 0.763654154884425
+  },
+  "rank": {
+    "files": 284,
+    "rows": 1380,
+    "n_seeds": 690,
+    "successes": 1254,
+    "highest_contact_penetration_mm": 0.7591185786640412
+  },
+  "axis": {
+    "files": 124,
+    "rows": 1200,
+    "n_seeds": 120,
+    "successes": 499,
+    "highest_contact_penetration_mm": 0.6854408919334163
+  },
+  "scale": {
+    "files": 33,
+    "rows": 900,
+    "n_seeds": 300,
+    "successes": 608,
+    "highest_contact_penetration_mm": 0.724760809345045
+  },
+  "incline": {
+    "files": 75,
+    "rows": 2304,
+    "n_seeds": 432,
+    "successes": 1564,
+    "highest_contact_penetration_mm": 0.7628386392983014
+  },
+  "incline_vision": {
+    "files": 51,
+    "rows": 1008,
+    "n_seeds": 168,
+    "successes": 989,
+    "highest_contact_penetration_mm": 0.6634367385412779
+  },
+  "near": {
+    "files": 15,
+    "rows": 384,
+    "n_seeds": 96,
+    "successes": 360,
+    "highest_contact_penetration_mm": 0.7645430975630105
+  },
+  "tight": {
+    "files": 63,
+    "rows": 1080,
+    "n_seeds": 180,
+    "successes": 1032,
+    "highest_contact_penetration_mm": 0.7673106368497793
+  },
+  "templates": {
+    "files": 61,
+    "rows": 1152,
+    "n_seeds": 192,
+    "successes": 759,
+    "highest_contact_penetration_mm": 0.7437870457921623
+  },
+  "sketch": {
+    "files": 99,
+    "rows": 1344,
+    "n_seeds": 144,
+    "successes": 865,
+    "highest_contact_penetration_mm": 0.7245194897537214
+  },
+  "mono": {
+    "files": 99,
+    "rows": 384,
+    "n_seeds": 48,
+    "successes": 277,
+    "highest_contact_penetration_mm": 0.7216891318323668
+  },
+  "tracking": {
+    "files": 99,
+    "rows": 144,
+    "n_seeds": 48,
+    "successes": 78,
+    "highest_contact_penetration_mm": 0.5774180039996766
+  },
+  "swap_missing": {
+    "rows": 48,
+    "n_seeds": 24
+  },
+  "order": {
+    "rows": 72,
+    "n_seeds": 36,
+    "both": 36
+  }
+}
