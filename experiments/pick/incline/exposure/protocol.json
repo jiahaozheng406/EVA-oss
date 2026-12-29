@@ -1,0 +1,37 @@
+{
+  "scenes": 168,
+  "runs": 1008,
+  "actors": [
+    "slope",
+    "slope_adapt",
+    "slope_check",
+    "slope_stack",
+    "slope_rule",
+    "slope_check_rule"
+  ],
+  "slope_adapter": true,
+  "weights": {
+    "models/r1/act_fk_31/actor.onnx": "748cc85c870b3fc0dc1e2697b774e500b74f865a2ea30a2dc2e005d56ba34138",
+    "grasp/rank.onnx": "6695bb9fdb6600f98178bb32d667d3188bf3cf818a4a0c72299a890ac005ff40",
+    "optics/segment.onnx": "a51fb99ee029cd2c5d6f90a6a4f45043c8f6c16f573c7cbaa2b9dedbc7a6470c",
+    "incline/models/31/slope.onnx": "6796ccff4656efe844243bb8e06fbfdb2b2687a831161c7c23365f16806a5dd0"
+  },
+  "code": {
+    "incline_check": "55e16c27578e627348c977c1956ee9387f2921bd68c50110862cf92bac2c3fbd",
+    "incline_optics": "96f3278131ee323f94542c491ddcff507f76fe0d9bcc1de9d3dd681770becef8",
+    "incline": "63846cb664deca369327b68ba3c08354cb28c44c0a73a6c71fd45ddc53b622de",
+    "incline_model": "fbd1289848624e2f049795856dca7aede806f517923a6f4ce0dfc7f671790cab",
+    "incline_scene": "4408643aa9e707c56ab22353cee39f389669bea8d55a1c2d00b3f9e934cbac3f",
+    "incline_vision": "5e5801271c220b1cc6b5e758b2bc41a6e5419136c81e9506a48356dc6ec17281",
+    "photometry": "de6acebf65d82350538ff58793a8a9f61c42a1ae6c1e4d9aaf0d2ef2e60dec20",
+    "control": "8fd3210120521a3c3c7fefc745f3b16201b4c19f788c8f3d80b531931242a5f7",
+    "world": "2bf6a1acc61c015f3809cf4a10539d806a48f60beddb44e41897b98e25e9b4b6",
+    "plant": "6e9e5907199db768222d9b37181c4491693dfecbfc049d1a9aa4fa6d82a910b5",
+    "features": "59070f1eba88b4eedadadae89730f88f8dc9018246624c037a9df751248e902b",
+    "vision": "9ffc1bd8f07f9f5b05c1d955df237e1a3de07a6ae4cedd5a64a6ff2d5b0a06f5",
+    "deploy": "2809824355ca22f4f83423641bf1ab27c7570b634e7242c0b38fe54e8e8f389b",
+    "grip": "69205619647fbef46694fbd6931e93120318cf67af84aa49b33f430045155f07",
+    "objects": "375a8778cb82b9a65bb463f245d20f1f4b567a60f8723eb4db6b6aac0e7f67ce"
+  },
+  "note": "Re-evaluation using fresh positions, angles, scales and illuminants. Only a marker-quality failure may invoke image reclassification. No retries after action execution; identical sensor inputs across methods."
+}

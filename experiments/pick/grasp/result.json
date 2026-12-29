@@ -1,0 +1,23 @@
+{
+  "seed": 371,
+  "device": "cuda",
+  "epochs": 38,
+  "fit": 2514,
+  "valid": 315,
+  "best": {
+    "epoch": 21,
+    "train": 1.0067645598709725,
+    "seconds": 24.001663400005782,
+    "exact": 0.8444444444444444,
+    "raw_feasible": 1.0,
+    "aux_mae": 0.01717159038498288,
+    "loss": 0.4892673072360811
+  },
+  "onnx": "6695bb9fdb6600f98178bb32d667d3188bf3cf818a4a0c72299a890ac005ff40",
+  "weights": "55b6c5969553d9aed76dc8f28b5b9ac8237168e1ce91161b41e314305ab2b6d3",
+  "parameters": 1106,
+  "checks": 21,
+  "max_delta": 3.4332275390625e-05,
+  "training": "bd7ea0e629d696e1719900bd0935d584d1ced11f5503663d863bdc9f97261c4c",
+  "purpose": "Per-pixel learned support and per-candidate neural scores. Geometric validity is a veto, not a score. No object descriptor, camera pose, destination or teacher placement as input."
+}

@@ -1,0 +1,26 @@
+{
+  "models": [
+    "grasp_act",
+    "grasp_rule"
+  ],
+  "single": "act_fk / r1 and geometric inverse",
+  "paired": "act_fk / r2 and geometric inverse; pre-motion recheck",
+  "policy": "Neural tripod proposals. Vetoes check footprint and positive support. No geometric ranking fallback.",
+  "trials": 1380,
+  "sources": {
+    "learned_grip": "0ba8804db293d3ff00d860c14e27418902de1904450d381170498db1191ced01",
+    "grip": "69205619647fbef46694fbd6931e93120318cf67af84aa49b33f430045155f07",
+    "grip_bench": "1a18f31fbb4bacc45de08fcaf34004ac63b3275034734f127aad996cb39079ec",
+    "vision": "9ffc1bd8f07f9f5b05c1d955df237e1a3de07a6ae4cedd5a64a6ff2d5b0a06f5",
+    "episode": "1100781cee7fffd087670afd108776b8ddf417b7b477e331eb535de727e14359",
+    "pair": "b4233c5c5f6532fd4c46ca4c5fd9b36273f74b190416e946c676e8fe8011d69f",
+    "control": "8fd3210120521a3c3c7fefc745f3b16201b4c19f788c8f3d80b531931242a5f7",
+    "layout": "a7c8dbdf567332b8f0e0a9085fe3bc25ec1c4c785d653a5dcb6361ec88956aa1",
+    "shelf": "8d3610b2517353cc58bf261b3988f5608e12cde3b48c4aaaf38736952f56cb21"
+  },
+  "checkpoints": {
+    "r1": "748cc85c870b3fc0dc1e2697b774e500b74f865a2ea30a2dc2e005d56ba34138",
+    "r2": "a1b99f75ce06952b2cd163da10c43448c273e3b86b8ac1fff6eafcedee0a6692"
+  },
+  "rank": "6695bb9fdb6600f98178bb32d667d3188bf3cf818a4a0c72299a890ac005ff40"
+}

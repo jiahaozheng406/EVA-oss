@@ -1,0 +1,27 @@
+{
+  "seed": 31,
+  "epochs": 140,
+  "best": {
+    "epoch": 138,
+    "train": 0.00036740541351423073,
+    "seconds": 37.812999999994645,
+    "score": 0.020165197703432967,
+    "millimeters": 0.009848316634756143,
+    "mm95": 0.026449689097880445,
+    "degrees": 0.0020914253963890185,
+    "deg95": 0.005376777992725648
+  },
+  "n": 40218,
+  "valid": 3149,
+  "device": "cuda",
+  "torch": "2.7.1+cu118",
+  "parameters": 13182,
+  "checks": 96,
+  "delta": 7.450580596923828e-08,
+  "onnx": "6796ccff4656efe844243bb8e06fbfdb2b2687a831161c7c23365f16806a5dd0",
+  "state": "7be26f1b5b1ce42ffe13ab5fc91624deb9decb6ef4273483625fed12cb910ac4",
+  "data": {
+    "fit": "826922409b9d596b4db8a71aa651384132e793861682248a7bab13534fdf772d",
+    "valid": "9cd10fd4d596da9b45346d26975c4d52dc96ffd7740e0ba90f1e54b9327ece84"
+  }
+}

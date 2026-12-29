@@ -1,0 +1,13 @@
+{
+  "config": {
+    "inputs": "351b27cbfc560805d4df96bc8d3c3231859ef68a19243037a007719dc23d9b95",
+    "repeats": 5,
+    "geometry": "fbd1289848624e2f049795856dca7aede806f517923a6f4ce0dfc7f671790cab",
+    "code": "cce376f6f95c5191cf96af5b528a1f1258aad59c18964a759cddd46f3bff5110"
+  },
+  "demos": 315,
+  "requested": 3150,
+  "valid": 3149,
+  "rejected": 1,
+  "file": "9cd10fd4d596da9b45346d26975c4d52dc96ffd7740e0ba90f1e54b9327ece84"
+}
