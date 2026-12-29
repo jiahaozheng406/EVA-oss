@@ -1,0 +1,98 @@
+{
+  "architecture": "EVA-specific, sparse keyframe transformer and CNN trained locally from simulated demonstrations. No external policy weights or imitation dataset. No robosuite runtime.",
+  "literature": [
+    {
+      "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+      "role": "ACT architecture: conditional action chunks, latent posterior, action ensembling.",
+      "url": "https://arxiv.org/abs/2304.13705"
+    },
+    {
+      "title": "Grasp Failure Constraints for Fast and Reliable Pick-and-Place Using Multi-Suction-Cup Grippers",
+      "role": "Multi-contact failure constraints as background. EVA uses its own simplified breakable suction model.",
+      "url": "https://arxiv.org/abs/2408.03498"
+    },
+    {
+      "title": "PACE: Phase-Aware Chunk Execution for Robot Policies with Action Chunking",
+      "role": "Comparison context for separating phases at a new observation. No PACE implementation.",
+      "url": "https://arxiv.org/abs/2606.00537"
+    },
+    {
+      "title": "AnyH: One Action-Chunking Policy for Any Execution Horizon",
+      "role": "Execution horizon as a design question. Fixed length 4 here with explicit boundaries.",
+      "url": "https://arxiv.org/abs/2612.04360"
+    }
+  ],
+  "implementations": [
+    {
+      "url": "https://github.com/tonyzhaozh/act/blob/main/detr/models/detr_vae.py",
+      "blob": "bccfca75e48e3e9aa179554710ee67536d2436a7"
+    },
+    {
+      "url": "https://github.com/huggingface/lerobot/blob/main/src/lerobot/policies/act/modeling_act.py",
+      "blob": "4db4cfcb3ed9dd0d624a5f5f0e69f329f937dcfa"
+    },
+    {
+      "url": "https://github.com/ARISE-Initiative/robosuite/blob/master/robosuite/environments/manipulation/pick_place.py",
+      "blob": "6b3e353ea5868a0c6e801c0cb7314419025a5838"
+    }
+  ],
+  "tasks": "https://robosuite.ai/docs/modules/environments.html",
+  "visual_goal": [
+    {
+      "url": "https://proceedings.mlr.press/v155/zeng21a.html",
+      "role": "Planar pick-and-place tasks and spatial matching as background. No external policy or labels."
+    },
+    {
+      "url": "https://arxiv.org/abs/2012.03385",
+      "role": "Image-conditioned rearrangement task inspiration. EVA matches observed outlines using its own geometry, not a trained Transporter Network."
+    }
+  ],
+  "robot": "Existing EVA link assets, kinematic chain, three-cup tool, and servo in src/eva_twin. Object geometry, pressure, load, contact and camera variations are simulated assumptions.",
+  "pantry": {
+    "source": "https://publications.ri.cmu.edu/the-ycb-object-and-model-set-towards-common-benchmarks-for-manipulation-research",
+    "table": "Table II, items 7 through 10",
+    "fields": [
+      "display",
+      "width_mm",
+      "length_mm",
+      "height_mm",
+      "mass_g",
+      "proxy"
+    ],
+    "items": {
+      "7": [
+        "金枪鱼罐",
+        85.0,
+        85.0,
+        33.0,
+        171.0,
+        "disk"
+      ],
+      "8": [
+        "布丁盒",
+        110.0,
+        89.0,
+        35.0,
+        187.0,
+        "box"
+      ],
+      "9": [
+        "果冻盒",
+        85.0,
+        73.0,
+        28.0,
+        97.0,
+        "box"
+      ],
+      "10": [
+        "午餐肉罐",
+        97.0,
+        82.0,
+        50.0,
+        370.0,
+        "box"
+      ]
+    },
+    "notes": "Dimensions and mass only. Flat, solid assumptions. No scanned textures, meshes or training trajectories from YCB."
+  }
+}

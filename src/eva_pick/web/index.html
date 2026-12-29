@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#132d39">
+<title>EVA · 六轴视觉取放实验室</title>
+<style>/*STYLES*/</style>
+</head>
+<body>
+<div id="boot" role="status"><b>EVA</b> 正在载入原型机械臂和实验数据…</div>
+<header>
+ <div class="bar wrap">
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 2 36 11v18L20 38 4 29V11Z" stroke="#5be5ce" stroke-width="2"/><path d="M10 25h9l4-8 8 3M14 25v-8l5-4M29 23v4" stroke="white" stroke-width="2.3" stroke-linecap="round"/><circle cx="22" cy="16" r="3" fill="#5be5ce"/></svg><span><strong>EVA</strong> <b>视觉取放实验室</b></span></div>
+  <nav aria-label="实验模块">
+   <button data-tab="desk" aria-selected="true">运行台</button>
+   <button data-tab="atlas" id="atlasNav">吸点图谱</button>
+   <button data-tab="scores">实验对照</button>
+   <button data-tab="train">模型训练</button>
+  </nav>
+  <div class="env"><span class="light"></span><span id="runtime">离线回放</span><small>MuJoCo</small></div>
+ </div>
+</header>
+<main class="wrap">
+ <section id="desk">
+  <div class="intro">
+   <div><div class="kicker" id="category">EVA / 01</div><h1 id="heading">六轴自主取放</h1><p id="brief"></p></div>
+   <div class="actions"><a id="allExperiments" class="outline linkBack" href="../index.html" hidden>全部实验</a><button class="major" id="runNet" hidden>浏览器推理</button><button class="outline" id="flipGoal" hidden>对调目标图</button><button class="outline" id="swap" hidden>交换先后顺序</button><button class="outline" id="makePiece" hidden>自绘拼片</button><button class="outline" id="compare">同场对比</button><button class="outline" id="download">导出本次轨迹</button><button id="fresh" class="major" hidden>新建仿真</button></div>
+  </div>
+  <div class="workspace">
+   <article class="card play">
+    <div id="scene">
+     <div id="stage"></div>
+     <div class="viewerTop"><span id="badge"></span><span id="viewportSeed"></span>
+      <div id="cameras"><button data-view="main" class="active">全景</button><button data-view="top">俯视</button><button data-view="side">侧视</button><button data-view="hand">跟随</button></div>
+     </div>
+     <div class="viewerFoot"><label><input type="checkbox" id="track" checked>末端轨迹</label><span id="point"></span></div>
+     <div id="busy" hidden role="status">正在计算新轨迹…</div>
+    </div>
+    <div class="transport">
+     <button id="toggle" class="round" aria-label="播放">▶</button>
+     <div class="rail"><div><b id="phase"></b><span id="clock"></span></div><input type="range" id="seek" min="0" max="10" step=".002" value="0" aria-label="仿真时间"></div>
+     <select id="speed" aria-label="回放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select>
+    </div>
+    <div id="steps" class="steps"></div>
+    <div class="chartHeader"><b>六轴联动</b><span id="graphTitle">仿真关节角度 (°)</span><button class="textBtn" id="traceJoint">指令来源</button><button id="graphSwitch" class="textBtn">查看力矩</button></div>
+    <div id="joints"></div>
+   </article>
+   <aside>
+    <div class="card setup">
+     <div class="caption"><h2>任务与策略</h2><span id="sourceTag"></span></div>
+     <label>实验样例<select id="presets"></select></label>
+     <label>控制策略<select id="method"></select></label>
+     <p id="methodInfo"></p>
+     <div id="weights"></div>
+     <button class="textBtn" id="rerun" hidden>用本机模型重算这组场景</button>
+     <div id="notice" hidden role="alert"></div>
+    </div>
+    <div class="card sensor">
+     <div class="caption"><h2 id="cameraTitle">视觉输入</h2><div class="seg"><button data-layer="top" class="active">彩色</button><button data-layer="depth">深度</button><button data-layer="rectified" id="rectBtn" hidden>校平</button><button data-layer="guide" id="guideBtn" hidden>目标图</button><button data-layer="classified" id="maskBtn" hidden>分类</button><button data-layer="quality" id="qualityBtn" hidden>热图</button></div></div>
+     <div id="snapHistory" hidden><button data-photo="auto" class="active">跟随动作</button><button data-photo="0">第 1 件记录</button><button data-photo="1">第 2 件记录</button></div>
+     <div id="images">
+      <button id="viewTop" data-img="top" aria-label="放大吸点图"><img id="rgb" alt="俯视相机"><svg viewBox="0 0 384 384" id="cups"></svg><small id="viewTitle">取物视角</small></button>
+      <div><button aria-label="放大下视图" data-img="reader"><img id="bottom" alt="读取底色" hidden><span>等待读取</span><small>下方相机</small></button><button aria-label="放大复核图" data-img="placed"><img id="after" alt="放置后图像" hidden><span>等待放置</span><small>归位复核</small></button></div>
+     </div>
+     <div id="contactText"></div>
+     <div class="loads" id="loads"></div>
+     <button id="showWatch" class="textBtn" hidden>查看复测与改道</button>
+     <button id="showCheck" class="textBtn" hidden>查看在手轮廓核验</button>
+    </div>
+    <div class="card outcome">
+     <div class="caption"><h2>本次结果</h2><strong id="result"></strong></div>
+     <div id="metrics"></div><p id="judge"></p>
+    </div>
+   </aside>
+  </div>
+  <article class="card details">
+   <div class="caption"><h2>策略输出与动作回放</h2><span id="calls"></span></div>
+   <p id="logic"></p>
+   <div class="scroll"><table id="commands"></table></div>
+   <div id="extraInfo"></div>
+   <details id="packetDetails"><summary>查看相机定位和三吸盘选点</summary><div class="scroll"><table id="graspLog"></table></div><p>单次搜索 1,989 个吸盘中心偏移与转角组合，按唇口覆盖、边缘距离和负载平衡选取。质心直吸与原方片规划不使用新搜索。表中记录每次相机观测给出的吸点。</p></details>
+  </article>
+  <p class="note" id="startHint"></p>
+ </section>
+
+ <section id="atlas" hidden>
+  <div class="intro">
+   <div><div class="kicker">EVA / 02</div><h1>不同尺寸下，吸盘放在哪里？</h1><p>固定拍摄和摆放条件，比较三种选点方法。点选下方任意一张图，查看同一物体的三次取放结果。</p></div>
+  </div>
+  <article class="card analysis">
+   <div class="atlasSelect">
+    <label>物体形状<select id="shapeFilter"></select></label>
+    <label>起止姿态<select id="poseFilter"></select></label>
+    <label>吸点策略<select id="contactFilter"></select></label>
+   </div>
+   <p id="poseSummary"></p>
+   <div id="sampleRow"></div>
+   <p>白色十字为视觉估计的轮廓质心，三个圆是拟下发的吸盘位置。橙色圆表示至少一只吸盘越过了有效区域。偏移和转角按物体自身坐标系表示。</p>
+  </article>
+  <article class="card analysis">
+   <div class="caption"><h2 id="choiceLabel"></h2><span id="choiceDims"></span><button class="major" id="playSize">打开这次取放</button></div>
+   <div class="scroll"><table id="choiceTable"></table></div>
+   <p id="atlasHint" hidden>本页保留全部选点图和成绩。用启动脚本打开本机实验室，可再现这一组的完整动作。</p>
+   <p>三种方法使用同一个六轴 ACT。网络按预测密封条件排序，轮廓搜索按边缘余量和负载分布排序，两者都对三点覆盖做检查。质心直吸使用固定朝向。</p>
+  </article>
+ </section>
+ <section id="scores" hidden>
+  <div class="intro"><div><div class="kicker">EVA / 03</div><h1>实验对照</h1><p>同一组图像与初始条件，逐场比较抓取、转运和落位。</p></div><button class="outline" id="saveStats">导出当前对照表</button></div>
+  <div class="card analysis">
+   <div class="caption"><h2>独立场景测试</h2><select id="domain" aria-label="测试分组"></select></div>
+   <p id="domainText"></p>
+   <div class="scroll"><table id="summary"></table></div>
+   <p class="note" id="scoreNote"></p>
+  </div>
+  <div class="twocol">
+   <article class="card analysis"><h2>同场比较</h2><div id="versus"></div><div id="contrast"></div></article>
+   <article class="card analysis"><h2 id="repeatTitle">不同随机初始化</h2><div id="repeat"></div></article>
+  </div>
+  <div class="twocol">
+   <article id="diagnostics" class="card analysis" hidden><h2>动作对哪类输入最敏感？</h2><div id="sensitivity"></div></article>
+   <article id="timings" class="card analysis" hidden><h2>控制器耗时</h2><div id="speeds"></div></article>
+  </div>
+  <article class="card analysis"><h2>只换底色，落点会变吗？</h2><div id="counter"></div></article>
+ </section>
+
+ <section id="train" hidden>
+  <div class="intro"><div><div class="kicker">EVA / 04</div><h1>模型训练</h1><p>单臂示范学习 · 相机观测与关节反馈 · 六轴角度和真空阀预测</p></div></div>
+  <div class="twocol learning">
+   <article class="card analysis">
+    <div class="caption"><h2>验证误差</h2><select id="training" aria-label="训练记录"></select></div>
+    <div class="trainingStats" id="learningStats"></div>
+    <canvas id="curve" aria-label="验证集接触位置误差对数曲线"></canvas>
+    <p id="weightsInfo"></p>
+   </article>
+   <article class="card analysis">
+    <h2>本机重新训练</h2>
+    <p id="trainingHint"></p>
+    <div id="trainProfile" class="scroll"></div>
+    <form id="fitForm" hidden>
+      <label>示范集<select name="collection"><option value="mixed">单件 + 无标记双件</option><option value="single">单件取放</option></select></label>
+      <label>策略模型<select name="name"><option value="act_fk">ACT · 位姿约束</option><option value="act">ACT</option><option value="bc">单步行为克隆</option></select></label>
+      <div class="inputs"><label>训练轮次<select name="epochs"><option>20</option><option>40</option><option selected>80</option></select></label><label>计算设备<select name="device"><option value="cuda">本机 CUDA</option><option value="cpu">本机 CPU</option></select></label></div>
+      <button class="major" type="submit">用本地示范训练</button>
+    </form>
+    <div id="trainState" aria-live="polite"></div>
+    <label id="versions" hidden>本机已训练模型<select id="versionTag"></select></label>
+    <button class="outline" id="apply" hidden>用所选模型运行当前场景</button>
+   </article>
+  </div>
+  <article class="card analysis">
+   <h2>从一幅图到六个关节</h2>
+   <div class="pipeline"><p><b>01　视觉定位</b>深度分割出平面轮廓，排除孔洞和不可密封条带。单件用黑白点估计方向，双色物体直接用外形。</p><p><b>02　选取吸点</b>根据三个吸盘的实际间距，搜索可密封的偏移和朝向。找不到共同接触面就拒抓。</p><p><b>03　ACT 预测</b>图像、视觉几何量和编码器进入模型。每次输出最多四个六轴关键姿态和阀门概率。获取底图后重建动作块。</p><p><b>04　执行和确认</b>共用 500 Hz 力矩控制、下探与过载保护。记录自由物体最终位姿，并保留放置相机的复核图。</p></div>
+   <p id="gripScope"></p><p id="slopeScope"></p>
+   <p id="trainingScope" class="note"></p>
+  </article>
+ </section>
+ <footer><span>EVA · 单机械臂仿真实验</span><span>虚拟相机与接触模型　/　无真机连接</span></footer>
+</main>
+<dialog id="create">
+ <form id="params">
+  <div class="caption"><h2>新建本机仿真</h2><button type="button" class="close" aria-label="关闭">×</button></div>
+  <label>任务模式<select id="task"><option value="ramp">斜面取物 · 水平放置</option><option value="kit">看图归位 · 等面积拼图</option><option value="pair">双色归位 · 无标记双件</option><option value="auto">按物体自动选择任务</option><option value="desk">桌面收纳</option><option value="sort">按底色分拣</option><option value="puzzle">异形拼放</option></select></label>
+  <label id="kitLabel" hidden>拼图组合<select id="kitList"></select></label>
+  <label id="cueLabel" hidden>目标图<select id="cue"><option value="normal">原始图案</option><option value="flip">交换两件的位置</option><option value="missing">缺少一个轮廓</option></select></label>
+  <label id="dual">物体组合<select id="duoKind"></select></label>
+  <label id="single">物体外形<select id="kind"></select></label>
+  <div class="inputs"><label id="scaleLabel">尺寸比例 (%)<input id="scale" type="number" step=".1"></label><label>场景编号 <button type="button" id="dice" class="textBtn">换一组</button><input id="seed" type="number" required min="0" max="9999999"></label></div>
+  <div class="inputs"><label>模拟条件<select id="noise"></select></label><label id="firstLabel">优先选取<select id="first"><option value="">随机</option><option value="0">蓝色</option><option value="1">青色</option></select></label>
+   <label id="codeLabel">底部标签<select id="code"><option value="">随机</option><option value="0">红色</option><option value="1">绿色</option><option value="2">蓝色</option></select></label></div>
+  <div id="slopeOptions" class="inputs" hidden>
+   <label>托盘坡度 (°)<input id="slope" type="number" min="0" max="10.5" step=".1" required value="8.5"></label>
+   <label>法向方位 (°)<input id="azimuth" type="number" min="-180" max="180" step="any" required value="90"></label>
+  </div>
+  <label id="gapLabel" hidden>食品包装初始间距<select id="gap"></select></label>
+  <label>策略<select id="modelSelect"></select></label>
+  <div id="customPose">
+   <label class="inline"><input id="manual" type="checkbox">自定义位置与方向</label>
+   <div id="poseArea" hidden>
+    <div id="sourceFields" class="inputs"></div>
+    <div id="goalFields" class="inputs"></div>
+    <p>位置以毫米计，方向以度计。中心距基座须在 240 至 302 毫米。底色分拣的落点由读色结果指定。</p>
+   </div>
+  </div>
+  <p id="paramHint"></p><button type="submit" class="major">计算新轨迹</button>
+ </form>
+</dialog>
+<dialog id="proofModal" aria-labelledby="netTitle">
+ <div class="caption"><h2 id="netTitle">在浏览器中重算动作</h2><button class="close" aria-label="关闭模型推理">×</button></div>
+ <p id="inferModel"></p>
+ <p>ONNX 模型在当前设备运行。每步读取保存的图像特征、视觉测量、关节读数和动作阶段。可改变一个关节的编码器读数，观察模型输出如何变化。物理轨迹仍来自原始 MuJoCo 仿真。</p>
+ <div id="probeBar"><label>编码器<select id="inferAxis"><option value="0">J1</option><option value="1">J2</option><option value="2">J3</option><option value="3">J4</option><option value="4">J5</option><option value="5">J6</option></select></label>
+ <label>读数偏移<input type="range" min="-3" max="3" step=".25" value="0" id="encoderShift"><strong id="offsetLabel">0°</strong></label>
+ <button id="inferGo" class="major">重新推理</button></div>
+ <p id="inferState" role="status"></p>
+ <section id="netSummary" hidden>
+  <div class="trainingStats"><span>重算动作<b id="numPred"></b></span><span>预测最大差异<b id="maxErr"></b></span><span>浏览器计算用时<b id="netClock"></b></span></div>
+  <p id="inferFoot"></p><div class="scroll"><table id="netRows"></table></div>
+ </section>
+</dialog>
+<dialog id="monitorView" aria-labelledby="watchTitle">
+ <div class="caption"><h2 id="watchTitle">接近中的四次观测</h2><button class="close" aria-label="关闭台面复测">×</button></div>
+ <p id="monStep"></p>
+ <div id="monGrid"></div>
+ <p id="monNotice"></p>
+ <div class="scroll"><table id="monCommand"></table></div>
+ <p>先用首帧预测接近姿态，执行关节行程的 11%。观察后重新预测正式接近动作。三组策略的预接近动作与相机采样时间相同。绿色边框标出实际用于定位的图像。</p>
+</dialog>
+<dialog id="verifyView" aria-labelledby="verifyTitle">
+ <div class="caption"><h2 id="verifyTitle">在手轮廓核验</h2><button class="close" aria-label="关闭轮廓核验">×</button></div>
+ <p>将上方相机测得的轮廓投影到底面，用下方深度相机核对。绿色表示两者重合，橙色表示缺失，紫色表示额外区域。交并比达到 84% 才通过。</p>
+ <div id="viewLegs"></div>
+ <p id="verifyOutcome"></p>
+</dialog>
+<dialog id="jTrace" aria-labelledby="jTitle">
+ <div class="caption"><h2 id="jTitle">这一步的六轴指令</h2><button class="close" aria-label="关闭指令来源">×</button></div>
+ <div class="traceTop"><button id="jBack" class="outline" aria-label="上一步">‹</button><select id="jStep" aria-label="选择取放动作"></select><button class="outline" id="jNext" aria-label="下一步">›</button><span id="jLabel"></span></div>
+ <div class="caption traceStatus"><span id="jWhen"></span><b id="jCommand"></b></div>
+ <div class="scroll"><table id="jControls"></table></div>
+ <p>模型预测为动作块融合结果。浅绿色标出下发角度与预测值相差超过 0.001° 的关节。段末反馈来自 MuJoCo 轨迹，包含下探、试提和松开动作，不能直接作为伺服误差。</p>
+ <div id="jProposals"><h3>参与本步的预测</h3><div class="scroll"><table id="jInputs"></table></div><p id="jExplain"></p></div>
+</dialog>
+<dialog id="sketchDialog" aria-labelledby="sketchHeading">
+ <div class="caption"><h2 id="sketchHeading">自绘拼片</h2><button class="close" aria-label="关闭拼片设计">×</button></div>
+ <p id="sketchHint"></p>
+ <form id="sketchForm">
+  <div class="sketchBar">
+   <label>载入样例<select id="sketchPreset"></select></label>
+   <div id="pencils" class="seg" role="group" aria-label="画笔"><button type="button" data-pen="1">填色</button><button type="button" data-pen="2">不可吸附</button><button type="button" data-pen="0">橡皮</button></div>
+  </div>
+  <div class="materialOptions">
+   <label>拼片外观<select id="finish"><option value="dual">双色 · 蓝片与青片</option><option value="mono">同色 · 无颜色提示</option></select></label>
+   <label id="dropout" hidden>首件下视深度<select id="missingDepth"><option value="">两视角均正常</option><option value="one">主视角缺一半</option><option value="both">两视角各缺一半</option></select></label>
+   <label id="trackBox" hidden>台面滑动<select id="disturbance"><option value="">无扰动</option><option value="late">接近途中滑动</option><option value="early">起步前滑动</option><option value="static">静止对照</option></select></label>
+   <span id="materialHint"></span>
+  </div>
+  <div id="boards"></div>
+  <div class="sketchParams">
+   <label>控制策略<select id="sketchMethod"></select></label>
+   <label>布局编号<input id="sketchSeed" type="number" min="0" max="9999999" step="1" required></label>
+   <label>相机光照<select id="sketchLight"><option value="normal">正常光照</option><option value="light">强光干扰</option></select></label>
+   <label>取物顺序<select id="sketchFirst"><option value="">随布局生成</option><option value="0">蓝片优先</option><option value="1">青片优先</option></select></label>
+  </div>
+  <div id="sketchError" role="alert" hidden></div>
+  <div class="sketchEnd"><p id="sketchCaption"></p><button type="button" class="outline" id="shuffleGrid">更换布局</button><button class="major" id="runDrawing">运行仿真</button></div>
+ </form>
+</dialog>
+<dialog id="ab">
+ <div class="caption"><h2>同场对比</h2><button class="close" aria-label="关闭对照">×</button></div>
+ <div class="syncControls">
+  <label>对照策略<select id="challenger"></select></label>
+  <label>同步视角<select id="syncCam"><option value="main">全景</option><option value="top">俯视</option><option value="side">侧视</option><option value="hand">跟随</option></select></label>
+ </div>
+ <p id="syncLoading" aria-live="polite">载入中…</p>
+ <div id="syncBody" hidden>
+  <div class="syncRooms">
+  <div class="syncPane">
+   <div class="caption"><b id="syncName0"></b><strong id="syncStatus0"></strong></div>
+   <div class="syncStage"><div id="syncView0"></div><span id="syncStep0"></span><small id="syncPoint0"></small></div>
+   <div id="syncMeta0"></div>
+  </div>
+  <div class="syncPane">
+   <div class="caption"><b id="syncName1"></b><strong id="syncStatus1"></strong></div>
+   <div class="syncStage"><div id="syncView1"></div><span id="syncStep1"></span><small id="syncPoint1"></small></div>
+   <div id="syncMeta1"></div>
+  </div>
+  </div>
+  <div class="syncControls">
+   <button class="major" id="syncPlay">同步播放</button>
+   <input id="syncRail" type="range" min="0" step="0.002" value="0" aria-label="两次仿真的共同时间轴">
+   <span id="syncTime"></span>
+   <select id="syncSpeed" aria-label="对照速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select>
+  </div>
+  <p id="syncNote"></p><p>同一机械臂在相同初始条件下分别运行两种策略。按仿真时间同步，先结束的一侧停在最后一帧。</p>
+ </div>
+</dialog>
+<dialog id="focusImage"><div class="caption"><h2 id="imageTitle">相机图像</h2><button class="close" aria-label="关闭">×</button></div><div id="magnified"></div><p id="imageCaption"></p></dialog>
+<script type="application/json" id="payload">__PAYLOAD__</script>
+<!--RECORDINGS-->
+<script>/*CODE*/</script>
+</body>
+</html>

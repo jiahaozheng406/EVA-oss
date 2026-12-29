@@ -1,0 +1,33 @@
+#showCheck,#showWatch,#traceJoint {display:none!important}
+#filmCard {gap:8px;padding:18px 23px}
+#filmCard p {margin:0;line-height:1.62}
+#filmCard strong {font-size:23px}
+#filmHead strong {font-size:32px}
+#sketchDialog {width:1000px;max-height:885px}
+#sketchHeading,#verifyView h2 {font-size:26px}
+#sketchDialog .sketchBar label,#sketchDialog p,#sketchDialog #materialHint,#sketchDialog label,#sketchDialog select,#sketchDialog input,#sketchDialog button,#sketchDialog .sizes {font-size:16px}
+#sketchDialog #sketchHint {margin:6px 0 14px}
+#sketchDialog .materialOptions select {max-width:215px}
+#sketchDialog .pixels {width:244px}
+#sketchDialog .sketchEnd {margin-top:12px;padding-top:12px}
+#sketchDialog .boardCard {padding:14px 26px}
+#sketchDialog .boardTitle b {font-size:18px}
+#sketchDialog .boardTitle {gap:18px}
+#verifyView {width:1150px;padding:32px 40px}
+#verifyView p {font-size:20px}
+#viewLegs img {width:226px}
+#viewLegs figcaption,#viewLegs figcaption b {font-size:21px;line-height:1.7}
+#viewLegs h3 {font-size:21px}
+#viewLegs section {padding:24px}
+#verifyView.inProgress #viewLegs section>div,#viewLegs section:only-child>div {justify-content:space-evenly}
+#verifyView.inProgress #viewLegs img,#viewLegs section:only-child img {width:294px}
+#verifyOutcome {font-weight:600}
+#jTrace {width:1240px;max-height:882px}
+#jTrace h2 {font-size:26px}
+#jTrace :is(th,td) {font-size:18px;padding:8px 14px}
+#jTrace span,#jTrace select,#jTrace b,#jTrace p {font-size:16px}
+#jTrace h3 {font-size:18px;margin-top:12px}
+#jTrace #jStep {width:280px}
+#jTrace #jLabel {font-size:19px}
+dialog .close:focus{outline:none}
+dialog::backdrop{backdrop-filter:blur(6px);background:rgba(18,45,62,.67)}

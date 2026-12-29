@@ -1,0 +1,5 @@
+# Optional test and recording utilities for the simulator.
+-r eva-pick-training.txt
+pytest==8.4.2
+playwright==1.66.1
+imageio-ffmpeg==0.6.0

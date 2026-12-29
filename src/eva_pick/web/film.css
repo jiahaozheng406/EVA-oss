@@ -1,0 +1,36 @@
+html{scrollbar-gutter:auto;overflow:hidden}
+html,body{width:1600px;height:900px;padding:0;background:#eef3f5}
+header,footer,.intro,.details,.steps,.actions,.setup,.outcome,#snapHistory,#startHint,#cameras,.viewerFoot label,#graphSwitch,#speed,#toggle,.sensor .seg{display:none!important}
+main.wrap{width:1552px;max-width:none;margin:0 24px}
+#filmHead{height:104px;width:1600px;background:#102e3e;display:flex;color:white;align-items:center;gap:24px;padding:0 36px;margin-bottom:19px}
+#filmHead b{font-size:28px;border-right:1px solid #527381;line-height:1.24;padding-right:24px;letter-spacing:1px;font-weight:600;color:#78ead3}
+#filmHead strong{font-size:31px;font-weight:600;margin-right:auto}
+#filmHead i{font:20px var(--num);color:#89ddce}
+#filmHead span{font:19px 'Microsoft YaHei UI',sans-serif;color:#c0d5dd}
+.workspace{grid-template-columns:1134px 400px;gap:18px;height:751px}
+.play{height:751px;border-radius:15px}
+#scene{height:527px;flex:0 0 527px}
+.viewerFoot{justify-content:flex-end}
+#point{font-size:16px;padding:8px 13px}
+#badge,#viewportSeed{font-size:16px;padding:8px 13px}
+#phase{font-size:20px}#clock{font-size:17px}
+.transport{padding:10px 20px 9px}.rail input{height:12px;margin-top:6px}
+.chartHeader{font-size:19px;padding:8px 20px 7px}
+#graphTitle{font-size:16px}
+#joints{margin:2px 20px 10px}#joints b,#joints span{font-size:18px}
+#joints canvas{height:68px}
+aside{gap:12px;height:751px;display:flex}
+aside .sensor{flex:0 0 470px;padding:21px}#cameraTitle{font-size:22px}
+#images{gap:9px;margin:14px 0 16px;grid-template-columns:220px 127px}#images small{font-size:14px}#images span{font-size:17px}
+#contactText{font-size:16px;min-height:61px;line-height:1.68;margin-top:0}#loads{margin-top:11px;gap:14px}
+#loads>div{font-size:15px}#loads i{height:8px;margin-top:8px}
+#filmCard{flex:1;padding:22px 23px;display:flex;flex-direction:column;gap:10px;color:#183845}
+#filmCard small{color:#147b71;font-size:15px;font-weight:600;letter-spacing:1px}
+#filmCard strong{font-size:24px;font-weight:600}
+#filmCard p{font-size:18px;line-height:1.6;color:#425e6d}
+#filmCard div{margin-top:auto;background:#e6f4f0;color:#126d61;font-size:17px;line-height:1.5;padding:10px 12px;border-radius:7px;font-weight:600}
+#filmCard div.error{background:#fff0df;color:#965124}
+#filmHead:after{content:"";display:block;position:absolute;bottom:0;left:0;height:5px;background:#128776;width:var(--fill)}
+#filmHead{position:relative}
+#tcpTag{position:absolute;bottom:18px;left:18px;background:#153846ed;color:#fff;font-size:19px;padding:10px 17px;border-radius:8px;font-weight:550}
+#tcpTag.warn{background:#a65121}

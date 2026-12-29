@@ -1,0 +1,14 @@
+# Keep published trajectory, manifest, and policy digests stable across platforms.
+src/eva_pick/** -text
+src/eva_twin/** -text
+tests/test_eva_pick*.py -text
+requirements/eva-pick*.txt -text
+experiments/pick/** -text
+experiments/twin/mesh_fidelity.json -text
+src/frontend/public/experiments/** -text
+src/frontend/public/experiments/pick/takes/*.js -diff
+src/frontend/public/experiments/pick/vectors/*.bin binary
+src/frontend/public/experiments/pick/models/*.onnx binary
+src/eva_twin/assets/*.npz binary
+experiments/pick/**/*.npz binary
+experiments/pick/**/*.onnx binary
