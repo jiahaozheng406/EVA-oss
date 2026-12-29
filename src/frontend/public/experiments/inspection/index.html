@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EVA · 六轴视觉交互实验台</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="workbench.css" />
+    <script defer src="replays.data.js"></script>
+    <script defer src="study.data.js"></script>
+    <script defer src="workbench.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar wrap">
+        <div class="brand">
+          <svg
+            width="38"
+            height="38"
+            viewBox="0 0 36 36"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 29h17M9 27l2-10 12-9 6 5-3 5m-5-7-8 8 4 8M26 18l-4 1 2 4m2-5 4 2-1 4" />
+            <circle fill="#11263a" cx="12" cy="17" r="3" />
+            <circle fill="#11263a" cx="23" cy="8" r="3" /></svg
+          ><b>EVA</b><span>六轴视觉交互实验台</span>
+        </div>
+        <nav aria-label="模块">
+          <button data-tab="play" class="on">任务回放</button
+          ><button data-tab="study">实验对比</button><button data-tab="learn">仿真与训练</button>
+        </nav>
+        <div class="cap"><i></i><span id="connection">离线数据</span><span> · 真机隔离</span></div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="play">
+        <div class="toolbar">
+          <div>
+            <div class="kicker">01 / INSPECTION &amp; TRANSFER</div>
+            <h1>双视角检测与吸取搬运</h1>
+          </div>
+          <div class="actions">
+            <label for="runs">回放案例</label
+            ><select id="runs"></select
+            ><button class="ghost" id="export">导出轨迹 ↓</button>
+          </div>
+        </div>
+        <div class="stage">
+          <article class="screen">
+            <div class="scene">
+              <img id="overview" alt="六轴机械臂在 MuJoCo 中的仿真画面" />
+              <div class="osd">
+                <span><i></i> MUJOCO &nbsp; / &nbsp; 工作台</span><span id="frameNo"></span>
+              </div>
+              <div id="phase"></div>
+              <div id="seed"></div>
+            </div>
+            <div class="player">
+              <div class="line">
+                <button id="toggle" aria-label="播放" class="round">▶</button>
+                <button id="step" title="下一采样帧" aria-label="下一采样帧">▸▏</button>
+                <input id="scrub" type="range" min="0" value="0" step="1" aria-label="仿真时间" />
+                <output id="clock"></output>
+                <select id="speed" aria-label="回放速度">
+                  <option value=".5">0.5×</option>
+                  <option selected value="1">1×</option>
+                  <option value="2">2×</option>
+                </select>
+              </div>
+              <div id="segments"></div>
+            </div>
+          </article>
+          <aside>
+            <article class="camera">
+              <h2>腕部相机 <small>RGB · 128 × 128</small></h2>
+              <div class="pair">
+                <div class="inset">
+                  <img id="eye" alt="模拟腕部相机原始帧" />
+                  <div id="cross" hidden></div>
+                </div>
+                <dl id="readings"></dl>
+              </div>
+              <div class="samples"><button id="angleA"></button><button id="angleB"></button></div>
+            </article>
+            <article class="joint">
+              <h2>关节反馈 <small>角度 / °</small></h2>
+              <div id="angles"></div>
+              <div id="xyz"></div>
+            </article>
+          </aside>
+        </div>
+        <div class="analysis">
+          <article>
+            <h2>对准阶段平面误差 <small>仿真真值评分 · mm</small></h2>
+            <svg
+              id="curve"
+              viewBox="0 0 530 126"
+              role="img"
+              aria-label="对准阶段的位置误差曲线"
+            ></svg>
+          </article>
+          <article id="verdict" aria-live="polite"></article>
+        </div>
+      </section>
+      <section id="study" hidden>
+        <div class="toolbar">
+          <div>
+            <div class="kicker">02 / PAIRED EXPERIMENTS</div>
+            <h1>同一起点，不同控制策略</h1>
+          </div>
+          <div class="actions">
+            <label for="condition">场景</label
+            ><select id="condition"></select
+            ><button id="matrixCsv" class="ghost">导出对比 ↓</button>
+          </div>
+        </div>
+        <article>
+          <div id="summary"></div>
+          <div class="scroll"><table id="scores"></table></div>
+          <p class="muted" id="criteria"></p>
+        </article>
+        <div class="panels">
+          <article>
+            <h2>单中心定位 <small>测试视图 · 4 px 容差</small></h2>
+            <div id="detectors"></div>
+          </article>
+          <article>
+            <h2>视觉失效边界 <small>同图加遮挡条</small></h2>
+            <div id="stress"></div>
+          </article>
+        </div>
+        <article>
+          <h2>已知尺寸工件的外接框 <small>单类别 · COCO 评价</small></h2>
+          <div id="boxTable" class="scroll"></div>
+          <p class="muted" id="boxInfo"></p>
+        </article>
+        <article>
+          <h2>主动换视角恢复定位 <small>补充实验 · 只测重定位</small></h2>
+          <div id="active"></div>
+        </article>
+        <article>
+          <h2>联合校正平移与偏航 <small>独立种子 · 额外旋转偏差</small></h2>
+          <div id="yawTable" class="scroll"></div>
+          <p class="muted">
+            每种方法在各偏航角下运行 40
+            回合。四组偏航共用同一批新种子。另测两种丢帧和参照点变为台面色三种故障，不并入主表。
+          </p>
+        </article>
+        <article>
+          <h2>参照点丢失后如何复查 <small>按起点配对 · 补充试验</small></h2>
+          <div id="recheck" class="scroll"></div>
+          <p id="retryNotes" class="muted"></p>
+        </article>
+        <article>
+          <h2>参照点抗偏色检查 <small>独立种子 · 检查错误放行</small></h2>
+          <div id="colorTable" class="scroll"></div>
+          <p class="muted">
+            前三列为完整通过数。后三列在复核阶段缺少有效参照点，统计仍有至少一帧被接受的回合，越少越好。单帧被接受与进入下探是两项不同的判据。
+          </p>
+        </article>
+        <div class="panels">
+          <article>
+            <h2>区域跟踪提速 <small>同帧配对 · 单线程 CPU</small></h2>
+            <p id="tracking"></p>
+          </article>
+          <article>
+            <h2>模型量化 <small>独立单帧测试 · 单线程 CPU</small></h2>
+            <p id="timing"></p>
+          </article>
+        </div>
+        <article>
+          <h2>运动学交叉检查 <small>数值验证</small></h2>
+          <p id="geometry"></p>
+        </article>
+      </section>
+      <section id="learn" hidden>
+        <div class="toolbar">
+          <div>
+            <div class="kicker">03 / LOCAL LAB</div>
+            <h1>在本地改变场景和训练策略</h1>
+          </div>
+        </div>
+        <article id="offline">
+          <h2>回放与数据对比可离线使用</h2>
+          <p>
+            新建实验需要本地 Python 仿真服务。在项目根目录运行
+            <code>启动仿真实验台.cmd</code
+            >，在弹出的本地页面操作。服务只监听本机，仿真不会向真实设备发送指令。
+          </p>
+        </article>
+        <div class="panels">
+          <article>
+            <h2>新建仿真 <small>六个关节 · 两个观察位姿</small></h2>
+            <form id="runForm">
+              <label>试验场景<select id="scene"></select></label>
+              <label>控制策略<select id="method"></select></label>
+              <label
+                >偏航扰动<select id="yaw">
+                  <option value="0">0°（主试验）</option>
+                  <option value="-5">−5°</option>
+                  <option value="2">2°</option>
+                  <option value="5">5°</option>
+                  <option value="8">8°</option>
+                </select></label
+              >
+              <label
+                >视觉推理<select id="region">
+                  <option value="no">全帧定位（主试验）</option>
+                  <option value="yes">局部跟踪并定期复检</option>
+                </select></label
+              >
+              <label
+                >任务终点<select id="mode">
+                  <option value="full">检测并尝试搬运</option>
+                  <option value="inspect">双视角检测后停止</option>
+                </select></label
+              >
+              <label
+                >场景种子<input
+                  type="number"
+                  min="0"
+                  max="999999"
+                  step="1"
+                  required
+                  id="newSeed"
+                  value="73001"
+              /></label>
+              <label class="check"
+                ><input type="checkbox" id="manual" />指定工件初始位置（基座坐标，mm）</label
+              >
+              <div id="position" hidden>
+                <label
+                  >X<input
+                    type="number"
+                    id="x"
+                    min="-408"
+                    max="-302"
+                    step="1"
+                    value="-362"
+                    required /></label
+                ><label
+                  >Y<input type="number" id="y" min="-150" max="-34" step="1" value="-80" required
+                /></label>
+              </div>
+              <label class="check" id="choice" hidden
+                ><input type="checkbox" id="personal" />使用本次会话训练的新权重</label
+              >
+              <button class="solid" disabled>运行并查看回放 →</button>
+            </form>
+          </article>
+          <article>
+            <h2>训练四步行为克隆策略 <small>CPU · 仅学习平面对准</small></h2>
+            <p>
+              由校正后的几何控制器提供示范。策略根据最近五帧的视觉误差、运动状态和观测年龄，预测未来四步平面增量。每六个回合留出一个作验证。
+            </p>
+            <div id="fit"></div>
+            <form id="trainForm">
+              <label
+                >示范数量<select id="episodes">
+                  <option value="24">24 回合 · 快速演示</option>
+                  <option value="60">60 回合</option>
+                  <option value="120">120 回合</option>
+                </select></label
+              >
+              <button class="solid" disabled>生成示范并训练 24 轮</button>
+            </form>
+            <p class="muted">
+              训练需另装
+              PyTorch。新权重保存到本地会话目录，原始实验的模型和数据保持不变。完成后可选择新权重重新运行仿真。
+            </p>
+          </article>
+        </div>
+        <article class="job" hidden>
+          <h2 id="jobTitle">准备中</h2>
+          <progress id="progress" value="0" max="1"></progress>
+          <p id="jobStatus" role="status"></p>
+        </article>
+      </section>
+      <footer>
+        <span>EVA &nbsp; / &nbsp; 六轴机械臂视觉交互控制系统设计与研究</span
+        ><span>标称 D-H 模型 · 仿真数据 · 理想吸附</span>
+      </footer>
+    </main>
+  </body>
+</html>
