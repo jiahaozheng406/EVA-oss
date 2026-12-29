@@ -1,0 +1,41 @@
+{
+  "scenes": 48,
+  "runs": 144,
+  "methods": [
+    "track",
+    "track_early",
+    "track_stale"
+  ],
+  "verification_threshold": 0.84,
+  "coverage": 0.8,
+  "weights": {
+    "models/r2/act_fk_31/actor.onnx": "a1b99f75ce06952b2cd163da10c43448c273e3b86b8ac1fff6eafcedee0a6692",
+    "grasp/rank.onnx": "6695bb9fdb6600f98178bb32d667d3188bf3cf818a4a0c72299a890ac005ff40"
+  },
+  "code": {
+    "sketch": "5332fc400ea9c329de889e54ae76752cb8d8a231a8c1fb7f4ecfd3101b6b42a5",
+    "sketch_bench": "718ffa985a9e3a6a365ee6279fc2319a022d6713a484ba2b8746b0d18196ceb9",
+    "sketch_scene": "89bbcf99a3dce15dbede6690836cb30002c790b54202d64905c613e23aad6359",
+    "stencil": "f1faeaa58bbb7266297b09d5b2c2e43b20689ae3054d95eda351a6e408f7090a",
+    "pair": "b4233c5c5f6532fd4c46ca4c5fd9b36273f74b190416e946c676e8fe8011d69f",
+    "pair_scene": "750a1eb36e5d77b1793b76457944d3ea67a7eaca99aed75aede0c7467c4130a4",
+    "plant": "6e9e5907199db768222d9b37181c4491693dfecbfc049d1a9aa4fa6d82a910b5",
+    "bare": "abc3c7fcc4f082eb6d93319c2750689e5aae49e23f695ca3e8db862efc04b2d6",
+    "deploy": "2809824355ca22f4f83423641bf1ab27c7570b634e7242c0b38fe54e8e8f389b",
+    "policy": "a5347c797327178cf95d54f09feb2a268df8b1fa75d08ce40c1deb4419eca17e",
+    "grip": "69205619647fbef46694fbd6931e93120318cf67af84aa49b33f430045155f07",
+    "learned_grip": "0ba8804db293d3ff00d860c14e27418902de1904450d381170498db1191ced01",
+    "model": "9a160228a93b9b334410880dae1916ee9e3fba2deb630bd5c3bfe401acf5b6f8",
+    "features": "59070f1eba88b4eedadadae89730f88f8dc9018246624c037a9df751248e902b",
+    "vision": "9ffc1bd8f07f9f5b05c1d955df237e1a3de07a6ae4cedd5a64a6ff2d5b0a06f5",
+    "world": "2bf6a1acc61c015f3809cf4a10539d806a48f60beddb44e41897b98e25e9b4b6",
+    "layout": "a7c8dbdf567332b8f0e0a9085fe3bc25ec1c4c785d653a5dcb6361ec88956aa1",
+    "control": "8fd3210120521a3c3c7fefc745f3b16201b4c19f788c8f3d80b531931242a5f7",
+    "registration": "f8609c574c110478c1698f81ac7fcc3d83801af6902aa4d0fb3dd6a459f62ef8",
+    "monochrome": "5be0654c1692944d359e0696444d0ca30ae18ce05edda44a32a7dbc448b569b6",
+    "mono_bench": "8f2a308be8d747c21a7663ccfa1132f20ba7d639989776b9d24b8ec814a86d4c",
+    "tracking": "bcacdbd9047f7dbbb031893b5a2f329154487fdf33e23ebbbc79c7495978bda1",
+    "tracking_bench": "889cac11ce1aa3d4384803cbf0e623391cd7e182dacbe481f41d1a36b7681596"
+  },
+  "design": "Three interventions share one initial frame, three additional RGB-D captures, same pre-approach and impulse in physics time. Only the policy's choice of the source observation differs. First two arms of comparison use either initial or early evidence. Third permits a late update. All use the same trained six-axis controller, the same stop thresholds and a fresh observation for the second pick. Monitoring uses one additional inference outside the sixteen keyframes. No pose assignments or stimulus labels in policy inputs."
+}

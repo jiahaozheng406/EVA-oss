@@ -1,0 +1,12 @@
+{
+  "summary": {
+    "runs": 384,
+    "maps": 634,
+    "view_changes": 30,
+    "pair_outcomes": 277,
+    "color_denied": 48,
+    "same_prefix": 96,
+    "holds": 45
+  },
+  "manifest": "677a6c3488135880d7abaf73291820bb67422baa10d1017864a20a53181ae941"
+}

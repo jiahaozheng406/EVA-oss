@@ -1,0 +1,11 @@
+{
+  "summary": {
+    "replanned": 144,
+    "runs": 144,
+    "late_updates": 24,
+    "early_updates": 12,
+    "false_updates": 0,
+    "common_prefix": 48
+  },
+  "manifest": "7c338cf5556b626bccd41acdecb60d824857e9bf2097ed559fe67d0b9096b5b3"
+}
