@@ -1,0 +1,215 @@
+{
+  "release": 1,
+  "argv": [
+    "--workers",
+    "4"
+  ],
+  "python": "3.10.16",
+  "mujoco": "3.3.7",
+  "numpy": "2.2.6",
+  "opencv": "4.11.0",
+  "partitions": {
+    "fit": [
+      1310000,
+      [
+        "book",
+        "parcel",
+        "tin",
+        "case",
+        "el",
+        "frame",
+        "cross",
+        "caddy",
+        "tag"
+      ],
+      [
+        0.9,
+        0.95,
+        1.0,
+        1.05,
+        1.1
+      ],
+      56,
+      "normal"
+    ],
+    "valid": [
+      1410000,
+      [
+        "book",
+        "parcel",
+        "tin",
+        "case",
+        "el",
+        "frame",
+        "cross",
+        "caddy",
+        "tag"
+      ],
+      [
+        0.9,
+        0.95,
+        1.0,
+        1.05,
+        1.1
+      ],
+      7,
+      "normal"
+    ],
+    "dev": [
+      1510000,
+      [
+        "book",
+        "parcel",
+        "tin",
+        "case",
+        "el",
+        "frame",
+        "cross",
+        "caddy",
+        "tag"
+      ],
+      [
+        0.9,
+        0.95,
+        1.0,
+        1.05,
+        1.1
+      ],
+      2,
+      "normal"
+    ],
+    "known": [
+      1610000,
+      [
+        "book",
+        "parcel",
+        "tin",
+        "case",
+        "el",
+        "frame",
+        "cross",
+        "caddy",
+        "tag"
+      ],
+      [
+        0.9,
+        0.95,
+        1.0,
+        1.05,
+        1.1
+      ],
+      4,
+      "normal"
+    ],
+    "new_shape": [
+      1710000,
+      [
+        "tee",
+        "bridge",
+        "twin"
+      ],
+      [
+        0.9,
+        0.95,
+        1.0,
+        1.05,
+        1.1
+      ],
+      10,
+      "normal"
+    ],
+    "new_size": [
+      1810000,
+      [
+        "book",
+        "parcel",
+        "tin",
+        "case",
+        "el",
+        "frame",
+        "cross",
+        "caddy",
+        "tag"
+      ],
+      [
+        0.87,
+        0.975,
+        1.025,
+        1.13
+      ],
+      3,
+      "normal"
+    ],
+    "light": [
+      1910000,
+      [
+        "book",
+        "parcel",
+        "tin",
+        "case",
+        "el",
+        "frame",
+        "cross",
+        "caddy",
+        "tag",
+        "tee",
+        "bridge",
+        "twin"
+      ],
+      [
+        0.9,
+        0.95,
+        1.0,
+        1.05,
+        1.1
+      ],
+      2,
+      "light"
+    ],
+    "payload": [
+      2010000,
+      [
+        "book",
+        "parcel",
+        "tin",
+        "case",
+        "el",
+        "frame",
+        "cross",
+        "caddy",
+        "tag",
+        "tee",
+        "bridge",
+        "twin"
+      ],
+      [
+        0.9,
+        0.95,
+        1.0,
+        1.05,
+        1.1
+      ],
+      2,
+      "payload"
+    ],
+    "reject": [
+      2110000,
+      [
+        "narrow",
+        "mini",
+        "hollow"
+      ],
+      [
+        0.9,
+        0.95,
+        1.0,
+        1.05,
+        1.1
+      ],
+      4,
+      "normal"
+    ]
+  },
+  "simulator": "MuJoCo 500 Hz torque servo from EVA URDF. Single arm. One free, rigid, flat-top object per experiment.",
+  "probes": "Validation selects models. Development pilots are disjoint. Known / new_shape / new_size / light / payload / reject are reserved for final tests."
+}

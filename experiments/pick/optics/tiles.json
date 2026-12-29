@@ -1,0 +1,19 @@
+{
+  "samples": {
+    "valid": {
+      "photos": 135,
+      "patches": 540,
+      "sha": "3da506537b74dcd6bc631e656732c38ce414c1792b861d15224665e52fe49e45"
+    },
+    "fit": {
+      "photos": 720,
+      "patches": 2880,
+      "sha": "006d15d3c4236f79d6b8b23892231b59e75870cb70744756a9c57a5a56f33e5c"
+    }
+  },
+  "code": {
+    "optics_data": "0618db170ef6abef59465a57aaa71957cac7eb2e9b5fb45519b92d26158f43b3",
+    "photometry": "de6acebf65d82350538ff58793a8a9f61c42a1ae6c1e4d9aaf0d2ef2e60dec20"
+  },
+  "supervision": "Pixel pseudo-labels from successful clean teacher observations. No segmentation IDs, no test images."
+}

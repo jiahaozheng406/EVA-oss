@@ -1,0 +1,21 @@
+{
+  "best": {
+    "epoch": 25,
+    "loss": 0.10873356685042382,
+    "seconds": 218.49281379999593,
+    "miou": 0.8535416126251221,
+    "surface": 0.9833588004112244,
+    "black": 0.8122881650924683,
+    "white": 0.628821611404419,
+    "stripe": 0.9896978735923767
+  },
+  "epochs": 30,
+  "fit": 720,
+  "valid": 135,
+  "parameters": 7100,
+  "seed": 319,
+  "device": "cpu",
+  "deploy_sha": "a51fb99ee029cd2c5d6f90a6a4f45043c8f6c16f573c7cbaa2b9dedbc7a6470c",
+  "max_error": 1.430511474609375e-05,
+  "source": "7515ca20ba3deb2b249ec364b1f659290ddcca3b0a96e0d7328cbdf62423890f"
+}

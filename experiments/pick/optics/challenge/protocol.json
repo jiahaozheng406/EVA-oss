@@ -1,0 +1,30 @@
+{
+  "shots": 240,
+  "runs": 2400,
+  "methods": [
+    "geometry",
+    "act_fk",
+    "adaptive",
+    "net",
+    "adaptive_rule",
+    "net_rule",
+    "active",
+    "rule_active",
+    "rescue",
+    "rescue_rule"
+  ],
+  "seed": 31,
+  "optics": "a51fb99ee029cd2c5d6f90a6a4f45043c8f6c16f573c7cbaa2b9dedbc7a6470c",
+  "act": "748cc85c870b3fc0dc1e2697b774e500b74f865a2ea30a2dc2e005d56ba34138",
+  "sources": {
+    "optics_bench": "5ebf1aac7422b715476ecd19ab61d94097ac48ef5dc2bf14304f0f0d8cab6d39",
+    "photometry": "de6acebf65d82350538ff58793a8a9f61c42a1ae6c1e4d9aaf0d2ef2e60dec20",
+    "sensing": "3f827d52834d6221869e8977c40e643c190ab7d6ba1d818b04a813ff36f4ce4b",
+    "episode": "1100781cee7fffd087670afd108776b8ddf417b7b477e331eb535de727e14359",
+    "control": "8fd3210120521a3c3c7fefc745f3b16201b4c19f788c8f3d80b531931242a5f7",
+    "features": "59070f1eba88b4eedadadae89730f88f8dc9018246624c037a9df751248e902b",
+    "world": "2bf6a1acc61c015f3809cf4a10539d806a48f60beddb44e41897b98e25e9b4b6",
+    "vision": "9ffc1bd8f07f9f5b05c1d955df237e1a3de07a6ae4cedd5a64a6ff2d5b0a06f5"
+  },
+  "conditions": "RGB-D shared, image class mask in adaptive and net, fixed one-shot methods vs active re-observation and depth-gated rescue (same act_fk or geometry)"
+}
