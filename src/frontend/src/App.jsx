@@ -25,6 +25,8 @@ function App() {
   );
 
   useEffect(() => {
+    // The static demonstration has no device backend.
+    if (window.location.hostname.endsWith('.github.io') && !kBackendUrl) return;
     const newSocket = io(kBackendUrl || undefined, {
       transports: ['websocket', 'polling'],
     });

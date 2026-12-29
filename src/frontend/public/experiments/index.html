@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#112c3a">
+  <title>EVA · 六轴实验室</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="hub.css">
+  <script src="catalog.js" defer></script>
+  <script src="hub.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="brand" href="../" aria-label="EVA 控制台"><svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 36 11v18L20 38 4 29V11Z" stroke="#63dfc5" stroke-width="2.4" fill="none"/><path d="M10 25h9l4-8 8 3M14 25v-8l5-4M29 23v4" stroke="white" stroke-width="2.4" fill="none"/><circle cx="22" cy="16" r="3" fill="#63dfc5"/></svg>EVA</a>
+ <nav aria-label="实验室"><a href="#cases">样例库</a><a href="#compare">实验对照</a><a href="#movies">视频</a><a href="#resources">数据</a></nav>
+ <a class="back" href="../">返回控制台 ↗</a>
+</div></header>
+<main class="wrap">
+ <section class="hero">
+  <div class="copy">
+    <span class="eyebrow"><i></i> EVA ROBOTICS　/　MuJoCo</span>
+    <h1>六轴机械臂<br>视觉取放实验室</h1>
+    <p>从相机识别、三吸盘选点到转向放置，跟随一台 EVA 机械臂完成桌面任务。逐步查看关节指令，或换一种策略，在同一场景中对照结果。</p>
+    <div class="ctas"><a class="primary" href="pick/index.html#sketch">进入三维实验台 <span>↗</span></a><button data-movie="interactive"><span>▷</span> 看 37 秒演示</button></div>
+  </div>
+  <a class="shot" href="pick/index.html#sketch" aria-label="查看猫耳与心形拼片取放">
+    <img src="media/hero.jpg" width="1240" height="790" alt="EVA 使用三吸盘搬运心形拼片">
+    <span class="photoTag"><span></span> 猫耳与心形　/　#9415002</span>
+  </a>
+ </section>
+ <section class="totals" aria-label="实验规模">
+  <div><b id="casesN">—</b><span>可选场景</span></div>
+  <div><b id="takesN">—</b><span>三维回放</span></div>
+  <div><b id="netN">—</b><span>可重算的模型回放</span></div>
+  <div><b id="runsN">—</b><span>主实验累计运行次数</span></div>
+ </section>
+ <section class="block" id="cases">
+  <div class="heading">
+    <div><div class="num">01　/　EXPERIMENTS</div><h2>样例库</h2></div>
+    <div class="tools"><input id="find" type="search" placeholder="搜索物体、策略或编号" aria-label="搜索样例">
+    <select aria-label="筛选样例" id="scope"><option value="all">全部状态</option><option value="net">可重算预测</option><option value="failed">含失败或停止</option><option value="success">含成功结果</option></select></div>
+  </div>
+  <div class="categories" id="cats"></div>
+  <div id="cards"></div>
+  <div class="page"><span id="pageNote" aria-live="polite"></span><button id="prev">← 上一页</button><button id="next">下一页 →</button></div>
+ </section>
+ <section class="block" id="compare">
+   <div class="heading"><div><div class="num">02　/　PAIRED TESTS</div><h2>在相同条件下比较</h2></div>
+    <a class="fwd" href="pick/index.html?tab=scores">查看全部对照与误差分布 ↗</a></div>
+    <div class="insights">
+     <article><small>01　动态归位</small><h3>拍照之后，物体动了</h3>
+       <p>在机械臂接近时对拼片施加 36 毫秒的侧向推力。固定预接近动作和相机帧，只改变首件定位所用的画面。</p>
+       <div class="pair"><span>仅起步前复测<b>0 / 24</b></span><span>增加途中复测<b>22 / 24</b></span></div>
+       <a href="pick/index.html?tab=scores&amp;group=tracking_late#jolt_late">查看位移与复测 ↗</a></article>
+     <article><small>02　吸盘选点</small><h3>同一物体，换五种尺寸</h3>
+       <p>12 种外形、5 种尺寸、4 组姿态。圆罐、相框和 T 形拼片的可接触区域各异。几何选点和网络选点各完成 232 次。</p>
+       <div class="pair"><span>质心直吸<b>144 / 240</b></span><span>吸点网络<b>232 / 240</b></span></div>
+       <a href="pick/index.html?tab=atlas#size8119000">查看吸点图谱 ↗</a></article>
+     <article><small>03　六轴联动</small><h3>给两件新拼片分别转向</h3>
+       <p>两块等面积拼片都要落稳、对齐并通过轮廓复核。单轴学习对照用逆解控制其余五轴。完整几何逆解完成 112 组。</p>
+       <div class="pair"><span>仅 J6 学习<b>108 / 120</b></span><span>六轴 ACT 加修正<b>111 / 120</b></span></div>
+       <a href="pick/index.html?tab=scores&amp;group=sketch#sketch">查看各档转角 ↗</a></article>
+    </div>
+    <div class="labLinks"><a href="pick/index.html#load_trip">过载与修正 <span>查看失败样例 ↗</span></a><a href="pick/index.html?tab=train">模型训练 <span>查看验证曲线 ↗</span></a><a href="pick/index.html#monoView">双视角复核 <span>查看深度缺失 ↗</span></a></div>
+    <details class="rotation"><summary>试提过载复现与大角度复测</summary>
+      <p>样例 #9723001 中，统一缩放修正量会同时压低前五轴的补偿。改用逐轴限幅后，吸附成功，但落位角度仍超差。把吸取时编码器测得的偏差转换到目标坐标系，完成两件取放。此项是对失败样例的针对性修正。</p>
+      <p>另取 48 组新图案，将转角设在 85° 至 108°。统一缩放和逐轴限幅均完成 46 组，逐轴限幅加在手补偿完成 47 组。新增成功 1 组，未发现由成功转为失败的场景。本批未计入主实验。</p>
+      <div class="extra"><a href="pick/index.html#load_trip">查看七种控制结果 ↗</a><a download href="data/rotation.csv">复测明细 CSV ↓</a><a download href="data/rotation.json">配对结果 JSON ↓</a></div></details>
+    <p class="context">结果均为单臂仿真。成功率的分母包含失败项。位置和角度偏差只统计完成的场景。主实验在多个任务中反复使用同一初始条件比较策略，运行次数与独立场景数分别统计。</p>
+ </section>
+ <section class="block" id="movies">
+   <div class="heading"><div><div class="num">03　/　PLAYBACK</div><h2>实验视频</h2></div></div>
+   <div class="videoRow">
+    <button data-movie="interactive"><img loading="lazy" src="media/mono.jpg" width="1240" height="790" alt=""><span>▷　00:37</span><strong>自绘拼片与同色抓取</strong></button>
+    <button data-movie="comparison"><img loading="lazy" src="media/slope.jpg" width="1240" height="790" alt=""><span>▷　00:45</span><strong>五组同场控制对照</strong></button>
+    <button data-movie="tasks"><img loading="lazy" src="media/kit.jpg" width="1240" height="790" alt=""><span>▷　01:05</span><strong>桌面收纳与条件分拣</strong></button>
+   </div>
+ </section>
+ <section class="block" id="resources">
+    <div class="heading"><div><div class="num">04　/　DATA</div><h2>实验数据与方法</h2></div>
+     <a class="fwd" href="https://github.com/jiahaozheng406/EVA-oss/tree/pick">查看代码与复现步骤 ↗</a></div>
+    <div class="resourceGrid">
+     <div>
+      <h3>模型在哪儿运行？</h3>
+      <p>选取带有“模型”标记的样例，进入后点击“浏览器推理”。浏览器使用保存的图像特征、视觉测量、编码器反馈和动作阶段重新计算预测。改变关节读数可以观察模型响应，三维回放保留原始轨迹。</p>
+      <p>新建场景、编辑拼片、重新训练和物理求解通过本机仿真服务完成。全部实验使用同一套 EVA 机械臂与三吸盘几何。吸附、质量和光照均为仿真设置。</p>
+      <details><summary>其他 EVA 实验</summary><div class="extra"><a href="arm/index.html">原型单臂与接触实验 ↗</a><a href="inspection/index.html">视觉交互与复查实验 ↗</a></div></details>
+     </div>
+     <div class="files">
+       <a download href="data/summary.csv">各组成功率与误差 <small>CSV ↓</small></a>
+       <a download href="data/metrics.json">同场差值、区间与消融 <small>JSON ↓</small></a>
+       <a download href="data/recordings.json">全部回放索引与校验值 <small>JSON ↓</small></a>
+       <a download href="data/validated_models.json">模型权重与训练记录校验 <small>JSON ↓</small></a>
+       <a href="https://github.com/jiahaozheng406/EVA-oss/tree/pick/experiments/pick">逐场结果、配置与原始数据示例 <small>GitHub ↗</small></a>
+     </div>
+    </div>
+ </section>
+</main>
+<footer><div class="wrap"><span>EVA　/　单臂仿真实验</span><a href="../">返回控制台 ↗</a></div></footer>
+<dialog id="video"><div><b id="videoName"></b><button aria-label="关闭视频" id="closeMovie">×</button></div><video controls playsinline preload="none" id="clip"></video></dialog>
+</body></html>

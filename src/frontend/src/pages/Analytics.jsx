@@ -1,6 +1,7 @@
 /* Analytics.jsx */
 
 import React, { useState, useRef } from 'react';
+import '../assets/css/experiments.css';
 import { publicUrl } from '../publicUrl';
 import useRobotStore from '../store/useRobotStore';
 
@@ -62,6 +63,15 @@ const Analytics = () => {
           </ul>
         </div>
       </div>
+
+      <a className="experiment-entry" href={publicUrl('experiments/')}>
+        <span className="experiment-mark"><i className="bx bx-cube-alt" aria-hidden="true"></i></span>
+        <span className="experiment-label">
+          <strong>EVA 六轴实验室</strong>
+          <span>视觉取放 · 六轴联动 · 浏览器模型推理</span>
+        </span>
+        <span className="experiment-open">进入实验 <i className="bx bx-right-arrow-alt" aria-hidden="true"></i></span>
+      </a>
 
       <ul className="insights">
         {/* UI updates reactively based on `isOnline` state from Zustand */}

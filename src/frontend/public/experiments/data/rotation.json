@@ -1,0 +1,29 @@
+{
+  "scale": {
+    "n": 48,
+    "ok": 46,
+    "wins": 0,
+    "losses": 0,
+    "saturation": 14,
+    "protected": 1,
+    "median_mm": 0.21773710567676305
+  },
+  "box": {
+    "n": 48,
+    "ok": 46,
+    "wins": 0,
+    "losses": 0,
+    "saturation": 14,
+    "protected": 0,
+    "median_mm": 0.20619008971291042
+  },
+  "carried": {
+    "n": 48,
+    "ok": 47,
+    "wins": 1,
+    "losses": 0,
+    "saturation": 14,
+    "protected": 0,
+    "median_mm": 0.2244804367738261
+  }
+}
